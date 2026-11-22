@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email to Dr. Luis 2 subjects </title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    padding: 20px;
+    line-height: 1.6;
+}
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+h2 { color: #243b53; }
+.info {
+    background: #f0f4f8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+.message {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    margin-top: 15px;
+}
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+    font-size: 15px;
+}
+button:hover { background: #104d80; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Email to Dr. Luis</h2>
+
+<div class="info">
+<strong>To:</strong> Dr. Luis<br>
+<strong>Subject:</strong>
+Exam Dates and Format – Applied Entrepreneurship and Innovation / Management Seminars
+</div>
+
+<div class="message" id="emailText">Dear Dr. Luis,
+
+I hope you are doing well.
+
+I am writing regarding the following two subjects:
+
+1. Applied Entrepreneurship and Innovation
+2. Management Seminars
+
+I have registered for both subjects and paid the required examination fees. The Student Affairs Office informed me that I am only required to take the exams for these two subjects.
+
+I would appreciate it if you could kindly clarify two points:
+
+1. Exam dates: Could you please confirm the exact dates of the exams in January for both subjects?
+
+2. Management Seminars exam format: Could you please explain how the examination for Management Seminars will be conducted? Will it be a written exam, an oral presentation, a project, or another format?
+
+Thank you very much for your time and assistance.
+
+Best regards,
+Samer Alsaadni</div>
+
+<button onclick="copyMessage()">Copy Message</button>
+<button onclick="copyEmail()">Copy Full Email</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+const subject = "Exam Dates and Format – Applied Entrepreneurship and Innovation / Management Seminars";
+
+async function copyMessage() {
+    const text = document.getElementById("emailText").innerText;
+    await navigator.clipboard.writeText(text);
+    document.getElementById("status").innerText = "Message copied successfully!";
+}
+
+async function copyEmail() {
+    const text =
+"To: Dr. Luis\n" +
+"Subject: " + subject + "\n\n" +
+document.getElementById("emailText").innerText;
+
+    await navigator.clipboard.writeText(text);
+    document.getElementById("status").innerText = "Full email copied successfully!";
+}
+</script>
+
+</body>
+</html>
