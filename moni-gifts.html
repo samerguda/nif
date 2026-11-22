@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> موني و شركائها كتالوج الهدايا</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FDFBF7',
+                        gold: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                            700: '#92400E',
+                        },
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-ivory text-navy-900 font-cairo min-h-screen flex flex-col selection:bg-gold-200 selection:text-navy-900">
+
+    <!-- الرأس (Header) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-gold-200/60 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- العنوان والشعار -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-white text-2xl shadow-md shadow-gold-500/20">
+                        🎁
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">كتالوج الهدايا</h1>
+                        <p class="text-sm text-slate-500 font-medium">قائمة الأمنيات والهدايا المقترحة لكل شخص</p>
+                    </div>
+                </div>
+
+                <!-- شريط البحث والإحصائيات -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+                    <!-- عداد الهدايا المختارة -->
+                    <div id="stats-badge" class="bg-gold-50 border border-gold-200 text-gold-700 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap">
+                        <span>✨ تم اختيار:</span>
+                        <span id="selected-count" class="bg-gold-500 text-white px-2 py-0.5 rounded-lg text-xs">0</span>
+                        <span>من</span>
+                        <span id="total-count">0</span>
+                    </div>
+
+                    <!-- حقل البحث -->
+                    <div class="relative flex-grow sm:w-64 md:w-72">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="ابحث بالاسم أو الهدية..." 
+                            class="w-full bg-slate-50 border border-slate-200 focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/20 rounded-xl py-2.5 pr-10 pl-4 text-sm transition-all outline-none"
+                        >
+                        <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <button id="clear-search" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- أزرار التصفية السريعة حسب الشخص -->
+        <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
+            <!-- يتم توليد الأزرار بواسطة JavaScript -->
+        </div>
+
+        <!-- شبكة البطاقات (Responsive Grid: 1 mobile, 2 tablet, 3 desktop) -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد البطاقات بواسطة JavaScript -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="text-5xl mb-4">🔍</div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">لا توجد نتائج مطابقة</h3>
+            <p class="text-slate-500 text-sm mb-6">جرب البحث بكلمة أخرى أو تصفح جميع البطاقات</p>
+            <button onclick="resetFilters()" class="bg-gold-500 hover:bg-gold-600 text-white font-bold py-2.5 px-6 rounded-xl transition-colors shadow-sm">
+                عرض الكل
+            </button>
+        </div>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-white border-t border-slate-200/70 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <p>تم حفظ اختياراتك تلقائياً في المتصفح 💾</p>
+            <button onclick="openResetModal()" class="text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition-colors font-medium">
+                إعادة ضبط القائمة الافتراضية
+            </button>
+        </div>
+    </footer>
+
+    <!-- نافذة تأكيد إعادة الضبط (Custom Modal بدلاً من alert/confirm) -->
+    <div id="reset-modal" class="fixed inset-0 bg-navy-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                ⚠️
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">إعادة ضبط القائمة؟</h3>
+            <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                سيؤدي هذا الإجراء إلى مسح جميع الهدايا المضافة وإلغاء تحديد الهدايا المختارة، والعودة إلى القائمة الأصلية.
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm transition-colors">
+                    إلغاء
+                </button>
+                <button onclick="confirmReset()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors shadow-sm">
+                    نعم، أعد الضبط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-navy-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span id="toast-icon">✅</span>
+        <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        // البيانات الافتراضية لكتالوج الهدايا
+        const defaultCatalogData = [
+            {
+                id: 'mony',
+                name: 'موني',
+                avatar: '👑',
+                accentColor: 'from-amber-400 to-yellow-600',
+                badgeBg: 'bg-amber-50 text-amber-700 border-amber-200',
+                gifts: [
+                    { id: 'm1', title: 'دهب', selected: false },
+                    { id: 'm2', title: 'فلوس', selected: false },
+                    { id: 'm3', title: 'برفان', selected: false },
+                    { id: 'm4', title: 'جاكت زارا', selected: false },
+                    { id: 'm5', title: 'عزومة سفر', selected: false }
+                ]
+            },
+            {
+                id: 'ayman',
+                name: 'ايمن',
+                avatar: '✈️',
+                accentColor: 'from-sky-500 to-blue-700',
+                badgeBg: 'bg-sky-50 text-sky-700 border-sky-200',
+                gifts: [
+                    { id: 'a1', title: 'برفان', selected: false },
+                    { id: 'a2', title: 'فلوس', selected: false },
+                    { id: 'a3', title: 'تذكرة طيران', selected: false }
+                ]
+            },
+            {
+                id: 'salsabeel',
+                name: 'سلسبيل',
+                avatar: '👜',
+                accentColor: 'from-rose-400 to-pink-600',
+                badgeBg: 'bg-rose-50 text-rose-700 border-rose-200',
+                gifts: [
+                    { id: 's1', title: 'فلوس', selected: false },
+                    { id: 's2', title: 'شنطة زارا', selected: false },
+                    { id: 's3', title: 'جاكت زارا', selected: false },
+                    { id: 's4', title: 'عزومة', selected: false }
+                ]
+            },
+            {
+                id: 'fares',
+                name: 'فارس',
+                avatar: '👔',
+                accentColor: 'from-emerald-500 to-teal-700',
+                badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                gifts: [
+                    { id: 'f1', title: 'فلوس', selected: false },
+                    { id: 'f2', title: 'ملابس', selected: false }
+                ]
+            },
+            {
+                id: 'namareq',
+                name: 'نمارق',
+                avatar: '🌸',
+                accentColor: 'from-purple-500 to-indigo-600',
+                badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
+                gifts: [
+                    { id: 'n1', title: 'ملابس', selected: false },
+                    { id: 'n2', title: 'حلويات', selected: false },
+                    { id: 'n3', title: 'حاجة محتاجاها', selected: false }
+                ]
+            }
+        ];
+
+        // حالة التطبيق
+        let catalogData = [];
+        let activePersonFilter = 'all';
+        let searchQuery = '';
+
+        // مفتاح التخزين المحلي
+        const STORAGE_KEY = 'arabic_gift_catalog_v1';
+
+        // دالة اختيار الأيقونة المناسبة تلقائياً بناءً على اسم الهدية
+        function getGiftIcon(title) {
+            const text = title.trim().toLowerCase();
+            if (text.includes('دهب') || text.includes('ذهب') || text.includes('خاتم') || text.includes('سلسلة')) return '✨';
+            if (text.includes('فلوس') || text.includes('مبلغ') || text.includes('نقدي') || text.includes('كاش')) return '💵';
+            if (text.includes('برفان') || text.includes('عطر') || text.includes('perfume')) return '🧴';
+            if (text.includes('جاكت') || text.includes('معطف') || text.includes('بالطو')) return '🧥';
+            if (text.includes('سفر') || text.includes('طيران') || text.includes('تذكرة') || text.includes('رحلة')) return '✈️';
+            if (text.includes('شنطة') || text.includes('حقيبة')) return '👜';
+            if (text.includes('عزومة') || text.includes('عشاء') || text.includes('غداء') || text.includes('مطعم')) return '🍽️';
+            if (text.includes('ملابس') || text.includes('لبس') || text.includes('تيشيرت') || text.includes('فستان')) return '👕';
+            if (text.includes('حلويات') || text.includes('شوكولاتة') || text.includes('كيك') || text.includes('حلى')) return '🍫';
+            if (text.includes('محتاجاها') || text.includes('محتاجه') || text.includes('هدية')) return '🎁';
+            if (text.includes('ساعة')) return '⌚';
+            if (text.includes('موبايل') || text.includes('ايفون') || text.includes('تليفون')) return '📱';
+            return '🎀';
+        }
+
+        // تحميل البيانات من localStorage أو استخدام الافتراضية
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    catalogData = JSON.parse(saved);
+                } else {
+                    catalogData = JSON.parse(JSON.stringify(defaultCatalogData));
+                }
+            } catch (e) {
+                console.error('Error loading from localStorage', e);
+                catalogData = JSON.parse(JSON.stringify(defaultCatalogData));
+            }
+        }
+
+        // حفظ البيانات في localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogData));
+                updateStats();
+            } catch (e) {
+                console.error('Error saving to localStorage', e);
+            }
+        }
+
+        // تحديث عداد الإحصائيات في الأعلى
+        function updateStats() {
+            let total = 0;
+            let selected = 0;
+            catalogData.forEach(person => {
+                person.gifts.forEach(gift => {
+                    total++;
+                    if (gift.selected) selected++;
+                });
+            });
+            document.getElementById('selected-count').textContent = selected;
+            document.getElementById('total-count').textContent = total;
+        }
+
+        // إظهار إشعار Toast
+        let toastTimeout;
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        // توليد أزرار التصفية السريعة (Pills)
+        function renderFilterPills() {
+            const container = document.getElementById('filter-pills');
+            let html = `
+                <button 
+                    onclick="setPersonFilter('all')" 
+                    class="px-4 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap border ${
+                        activePersonFilter === 'all' 
+                        ? 'bg-navy-900 text-white border-navy-900 shadow-sm' 
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-gold-400 hover:text-navy-900'
+                    }"
+                >
+                    الجميع (${catalogData.length})
+                </button>
+            `;
+
+            catalogData.forEach(person => {
+                const isActive = activePersonFilter === person.id;
+                html += `
+                    <button 
+                        onclick="setPersonFilter('${person.id}')" 
+                        class="px-4 py-2 rounded-xl text-sm font-bold transition-all whitespace-nowrap border flex items-center gap-1.5 ${
+                            isActive 
+                            ? 'bg-gold-500 text-white border-gold-500 shadow-sm' 
+                            : 'bg-white text-slate-700 border-slate-200 hover:border-gold-400'
+                        }"
+                    >
+                        <span>${person.avatar}</span>
+                        <span>${person.name}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // تغيير تصفية الشخص
+        function setPersonFilter(personId) {
+            activePersonFilter = personId;
+            renderFilterPills();
+            renderCatalog();
+        }
+
+        // إعادة ضبط الفلاتر
+        function resetFilters() {
+            activePersonFilter = 'all';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderFilterPills();
+            renderCatalog();
+        }
+
+        // تبديل حالة اختيار الهدية (تم الاختيار / غير محدد)
+        function toggleGift(personId, giftId) {
+            const person = catalogData.find(p => p.id === personId);
+            if (!person) return;
+            const gift = person.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+
+            gift.selected = !gift.selected;
+            saveData();
+            renderCatalog();
+            
+            if (gift.selected) {
+                showToast(`تم اختيار "${gift.title}" لـ ${person.name}`, '🎉');
+            }
+        }
+
+        // إضافة هدية جديدة لشخص معين
+        function addGift(event, personId) {
+            event.preventDefault();
+            const input = document.getElementById(`add-input-${personId}`);
+            const title = input.value.trim();
+            if (!title) return;
+
+            const person = catalogData.find(p => p.id === personId);
+            if (!person) return;
+
+            const newGift = {
+                id: `${personId}_${Date.now()}`,
+                title: title,
+                selected: false
+            };
+
+            person.gifts.push(newGift);
+            input.value = '';
+            saveData();
+            renderCatalog();
+            showToast(`تمت إضافة "${title}" لقائمة ${person.name}`, '✨');
+        }
+
+        // حذف هدية
+        function deleteGift(personId, giftId) {
+            const person = catalogData.find(p => p.id === personId);
+            if (!person) return;
+
+            const giftIndex = person.gifts.findIndex(g => g.id === giftId);
+            if (giftIndex > -1) {
+                const deletedTitle = person.gifts[giftIndex].title;
+                person.gifts.splice(giftIndex, 1);
+                saveData();
+                renderCatalog();
+                showToast(`تم حذف "${deletedTitle}"`, '🗑️');
+            }
+        }
+
+        // تحويل الأرقام الإنجليزية إلى عربية للعرض الجمالي
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return num.toString().replace(/\d/g, d => arabicDigits[d]);
+        }
+
+        // عرض البطاقات في الشبكة
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = searchQuery.trim().toLowerCase();
+
+            // تصفية الأشخاص والهدايا بناءً على البحث والفلتر النشط
+            const filteredPeople = catalogData.filter(person => {
+                if (activePersonFilter !== 'all' && person.id !== activePersonFilter) {
+                    return false;
+                }
+                if (!query) return true;
+
+                const nameMatches = person.name.toLowerCase().includes(query);
+                const hasMatchingGift = person.gifts.some(g => g.title.toLowerCase().includes(query));
+                return nameMatches || hasMatchingGift;
+            });
+
+            if (filteredPeople.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            let html = '';
+
+            filteredPeople.forEach(person => {
+                // إذا كان البحث يطابق اسم الشخص، نعرض كل هداياه، وإلا نعرض الهدايا المطابقة للبحث فقط
+                const nameMatches = query && person.name.toLowerCase().includes(query);
+                const giftsToDisplay = (query && !nameMatches)
+                    ? person.gifts.filter(g => g.title.toLowerCase().includes(query))
+                    : person.gifts;
+
+                const selectedInCard = person.gifts.filter(g => g.selected).length;
+
+                html += `
+                    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:shadow-gold-500/5 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+                        
+                        <!-- رأس البطاقة -->
+                        <div class="p-6 pb-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-l from-ivory to-white">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${person.accentColor} text-white flex items-center justify-center text-2xl shadow-md">
+                                    ${person.avatar}
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-extrabold text-navy-900">${person.name}</h2>
+                                    <p class="text-xs text-slate-500 font-medium mt-0.5">
+                                        ${person.gifts.length === 0 ? 'لا توجد هدايا مضافة بعد' : `${toArabicDigits(person.gifts.length)} خيارات متاحة`}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- شارة عدد المختار للشخص -->
+                            ${selectedInCard > 0 ? `
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${person.badgeBg}">
+                                    تم اختيار ${toArabicDigits(selectedInCard)}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- قائمة الهدايا -->
+                        <div class="p-6 flex-grow flex flex-col justify-between gap-6">
+                            <ul class="space-y-2.5">
+                                ${giftsToDisplay.map((gift, index) => {
+                                    const icon = getGiftIcon(gift.title);
+                                    return `
+                                        <li class="group flex items-center justify-between gap-2 p-3 rounded-2xl border transition-all duration-200 ${
+                                            gift.selected 
+                                            ? 'bg-gold-50/70 border-gold-300/80' 
+                                            : 'bg-slate-50/70 hover:bg-white border-slate-100 hover:border-gold-300 hover:shadow-sm'
+                                        }">
+                                            <!-- زر التحديد والنص -->
+                                            <button 
+                                                type="button"
+                                                onclick="toggleGift('${person.id}', '${gift.id}')" 
+                                                class="flex items-center gap-3 flex-grow text-right focus:outline-none"
+                                            >
+                                                <!-- مربع الاختيار المخصص -->
+                                                <span class="w-6 h-6 rounded-lg flex items-center justify-center border transition-colors shrink-0 ${
+                                                    gift.selected 
+                                                    ? 'bg-gold-500 border-gold-500 text-white' 
+                                                    : 'bg-white border-slate-300 group-hover:border-gold-400'
+                                                }">
+                                                    ${gift.selected ? `
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                                                        </svg>
+                                                    ` : `<span class="text-xs font-bold text-slate-400">${toArabicDigits(index + 1)}</span>`}
+                                                </span>
+
+                                                <!-- أيقونة الهدية -->
+                                                <span class="text-xl shrink-0">${icon}</span>
+
+                                                <!-- اسم الهدية -->
+                                                <span class="font-bold text-base transition-all ${
+                                                    gift.selected 
+                                                    ? 'line-through text-slate-400' 
+                                                    : 'text-navy-800'
+                                                }">
+                                                    ${gift.title}
+                                                </span>
+                                            </button>
+
+                                            <!-- شارة "تم الاختيار" وزر الحذف -->
+                                            <div class="flex items-center gap-1.5 shrink-0">
+                                                ${gift.selected ? `
+                                                    <span class="text-[11px] font-bold bg-gold-500 text-white px-2 py-0.5 rounded-md">
+                                                        تم الاختيار
+                                                    </span>
+                                                ` : ''}
+                                                <button 
+                                                    type="button"
+                                                    onclick="deleteGift('${person.id}', '${gift.id}')" 
+                                                    title="حذف الهدية"
+                                                    class="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-all"
+                                                >
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </li>
+                                    `;
+                                }).join('')}
+                            </ul>
+
+                            <!-- نموذج إضافة هدية جديدة -->
+                            <form onsubmit="addGift(event, '${person.id}')" class="pt-3 border-t border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <input 
+                                        type="text" 
+                                        id="add-input-${person.id}" 
+                                        placeholder="أضف اقتراح هدية جديدة..." 
+                                        class="w-full bg-slate-50 border border-slate-200 focus:border-gold-500 focus:bg-white rounded-xl px-3.5 py-2 text-sm outline-none transition-all"
+                                        required
+                                    >
+                                    <button 
+                                        type="submit" 
+                                        title="إضافة"
+                                        class="bg-navy-900 hover:bg-gold-600 text-white p-2.5 rounded-xl transition-colors shrink-0 shadow-sm flex items-center justify-center"
+                                    >
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // التحكم بنافذة إعادة الضبط
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            catalogData = JSON.parse(JSON.stringify(defaultCatalogData));
+            saveData();
+            resetFilters();
+            closeResetModal();
+            showToast('تمت إعادة ضبط الكتالوج بنجاح', '🔄');
+        }
+
+        // تهيئة الأحداث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            updateStats();
+            renderFilterPills();
+            renderCatalog();
+
+            // مستمع البحث الفوري
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                if (searchQuery.trim().length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderCatalog();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearBtn.classList.add('hidden');
+                searchInput.focus();
+                renderCatalog();
+            });
+        });
+    </script>
+</body>
+</html>
