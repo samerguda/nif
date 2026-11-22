@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أرخص السيارات الجديدة وكسر الزيرو في بلجيكا | Harelbeke - Kortrijk - Kuurne - Waregem</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.7;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    padding: 40px 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '🚗';
+    position: absolute;
+    font-size: 180px;
+    opacity: 0.06;
+    left: -20px;
+    top: -30px;
+    transform: rotate(-15deg);
+  }
+
+  .header h1 {
+    font-size: 2em;
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header p {
+    font-size: 1.05em;
+    opacity: 0.85;
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85em;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section */
+  .section {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .section-title {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #302b63;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #e8eaf6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title .icon {
+    font-size: 1.3em;
+  }
+
+  /* Car cards grid */
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .car-card {
+    background: #fafbff;
+    border: 1px solid #e8eaf6;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(48, 43, 99, 0.12);
+    border-color: #c5cae9;
+  }
+
+  .car-card .car-rank {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #302b63;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+
+  .car-card h3 {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    padding-left: 35px;
+  }
+
+  .car-price {
+    font-size: 1.35em;
+    font-weight: 800;
+    color: #e65100;
+    margin-bottom: 8px;
+  }
+
+  .car-desc {
+    font-size: 0.88em;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .car-tag {
+    display: inline-block;
+    background: #e8eaf6;
+    color: #302b63;
+    font-size: 0.75em;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-top: 8px;
+  }
+
+  /* Used car cards */
+  .used-car-card {
+    background: #fff;
+    border: 2px solid #e8eaf6;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .used-car-card:hover {
+    border-color: #ffb300;
+    box-shadow: 0 8px 25px rgba(255, 179, 0, 0.15);
+    transform: translateY(-3px);
+  }
+
+  .used-car-card .car-name {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+
+  .used-car-card .car-price {
+    font-size: 1.3em;
+    font-weight: 800;
+    color: #e65100;
+  }
+
+  .used-car-card .car-specs {
+    font-size: 0.85em;
+    color: #666;
+    margin: 8px 0;
+    line-height: 1.8;
+  }
+
+  .used-car-card .car-specs span {
+    display: inline-block;
+    background: #f5f5f5;
+    padding: 2px 10px;
+    border-radius: 50px;
+    margin: 2px 3px;
+    font-size: 0.9em;
+  }
+
+  .used-car-card .dealer {
+    font-size: 0.82em;
+    color: #302b63;
+    font-weight: 600;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed #e0e0e0;
+  }
+
+  .badge-km {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  .badge-new {
+    background: #e3f2fd;
+    color: #1565c0;
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  /* Dealers list */
+  .dealers-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .dealer-card {
+    background: #fafbff;
+    border: 1px solid #e8eaf6;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.2s ease;
+  }
+
+  .dealer-card:hover {
+    background: #f0f4ff;
+    border-color: #c5cae9;
+  }
+
+  .dealer-icon {
+    font-size: 1.8em;
+    flex-shrink: 0;
+  }
+
+  .dealer-info h4 {
+    font-size: 1em;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+  }
+
+  .dealer-info .address {
+    font-size: 0.85em;
+    color: #666;
+  }
+
+  .dealer-info .rating {
+    font-size: 0.85em;
+    color: #ff8f00;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  /* Form */
+  .form-section {
+    background: linear-gradient(135deg, #f8f9ff, #eef1ff);
+    border: 1px solid #d9def5;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 28px;
+  }
+
+  .form-section .form-title {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #302b63;
+    margin-bottom: 6px;
+  }
+
+  .form-section .form-subtitle {
+    font-size: 0.92em;
+    color: #666;
+    margin-bottom: 24px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: #302b63;
+  }
+
+  .form-group select {
+    padding: 12px 14px;
+    border: 2px solid #d9def5;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.92em;
+    color: #1a1a2e;
+    background: #fff;
+    transition: border-color 0.2s;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23302b63' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+  }
+
+  .form-group select:focus {
+    outline: none;
+    border-color: #302b63;
+  }
+
+  .search-btn {
+    margin-top: 22px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #302b63, #24243e);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .search-btn:hover {
+    background: linear-gradient(135deg, #24243e, #0f0c29);
+    box-shadow: 0 8px 25px rgba(48, 43, 99, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .search-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Notice */
+  .notice {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-right: 4px solid #ff8f00;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #5d4037;
+    line-height: 1.8;
+  }
+
+  .notice strong {
+    color: #e65100;
+  }
+
+  /* Sources */
+  .sources {
+    font-size: 0.82em;
+    color: #888;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+
+  .sources a {
+    color: #302b63;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .sources a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .header { padding: 28px 20px; }
+    .header h1 { font-size: 1.4em; }
+    .section { padding: 20px; }
+    .section-title { font-size: 1.15em; }
+    .cars-grid { grid-template-columns: 1fr; }
+    .dealers-list { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section, .form-section {
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.1s; }
+  .form-section { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🚗 أرخص السيارات الجديدة وكسر الزيرو في بلجيكا</h1>
+    <p>بحث مخصص لمنطقة <strong>Harelbeke</strong> و<strong>Kortrijk</strong> و<strong>Kuurne</strong> و<strong>Waregem</strong> — مع التركيز على السيارات التي تستحق الفحص فعلاً، وليس مجرد أسعار إعلانية.</p>
+    <span class="badge">📅 آخر تحديث: 2026 — الأسعار قد تتغير</span>
+  </div>
+
+  <!-- Section 1: New cars -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">🆕</span>
+      1. أرخص سيارات زيرو في بلجيكا – 2026
+    </div>
+    <p style="font-size:0.9em;color:#666;margin-bottom:18px;">أسعار بداية معلنة باليورو، وقد تختلف حسب التجهيزات والعروض.</p>
+
+    <div class="cars-grid">
+      <div class="car-card">
+        <div class="car-rank">1</div>
+        <h3>Dacia Sandero</h3>
+        <div class="car-price">€13,990</div>
+        <div class="car-desc">سيارة بنزين اقتصادية، من أفضل خيارات السعر في السوق البلجيكي.</div>
+        <span class="car-tag">بنزين • اقتصادية</span>
+      </div>
+
+      <div class="car-card">
+        <div class="car-rank">2</div>
+        <h3>Fiat Pandina</h3>
+        <div class="car-price">~ €15,490</div>
+        <div class="car-desc">سيارة صغيرة مثالية للمدينة، سهلة الركن وقليلة التكاليف.</div>
+        <span class="car-tag">مدينة • صغيرة</span>
+      </div>
+
+      <div class="car-card">
+        <div class="car-rank">3</div>
+        <h3>Citroën C3</h3>
+        <div class="car-price">~ €15,990</div>
+        <div class="car-desc">مساحة وراحة أفضل نسبياً من السيارات الصغيرة التقليدية.</div>
+        <span class="car-tag">عائلية صغيرة</span>
+      </div>
+
+      <div class="car-card">
+        <div class="car-rank">4</div>
+        <h3>Dacia Sandero Stepway</h3>
+        <div class="car-price">€15,990</div>
+        <div class="car-desc">ارتفاع أكبر عن الأرض وشكل كروس أوفر مع اقتصاديات Sandero.</div>
+        <span class="car-tag">كروس أوفر</span>
+      </div>
+    </div>
+
+    <div class="sources">
+      المصادر: <a href="https://www.autoscout24.be" target="_blank">AutoScout24</a> + تقارير أسعار محلية
+    </div>
+  </div>
+
+  <!-- Section 2: Used cars -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">✨</span>
+      2. سيارات كسر زيرو وقريبة جداً من الجديدة
+    </div>
+    <p style="font-size:0.9em;color:#666;margin-bottom:18px;">عروض فعلية ظهرت في نتائج المعارض — كلها بضمان وCar-Pass.</p>
+
+    <div class="cars-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+
+      <div class="used-car-card">
+        <span class="badge-km">10 كم فقط</span>
+        <div class="car-name">MG ZS Hybrid</div>
+        <div class="car-price">€23,990</div>
+        <div class="car-specs">
+          <span>موديل 09/2026</span>
+          <span>أوتوماتيك</span>
+          <span>بنزين/كهرباء</span>
+        </div>
+        <div class="dealer">📍 Auto Center Harelbeke</div>
+      </div>
+
+      <div class="used-car-card">
+        <span class="badge-km">10,000 كم</span>
+        <div class="car-name">Volkswagen T-Roc</div>
+        <div class="car-price">€28,950</div>
+        <div class="car-specs">
+          <span>موديل 02/2026</span>
+          <span>أوتوماتيك</span>
+          <span>بنزين</span>
+        </div>
+        <div class="dealer">📍 Auto Center Harelbeke</div>
+      </div>
+
+      <div class="used-car-card">
+        <span class="badge-km">3,394 كم</span>
+        <div class="car-name">Citroën C3</div>
+        <div class="car-price">€20,299</div>
+        <div class="car-specs">
+          <span>موديل 2025</span>
+          <span>أوتوماتيك</span>
+          <span>بنزين هجين خفيف</span>
+        </div>
+        <div class="dealer">📍 Cardoen Outlet – Kuurne</div>
+      </div>
+
+      <div class="used-car-card">
+        <span class="badge-km">1,416 كم</span>
+        <div class="car-name">Dacia Duster Hybrid</div>
+        <div class="car-price">€24,998</div>
+        <div class="car-specs">
+          <span>موديل 2026</span>
+          <span>أوتوماتيك</span>
+          <span>بنزين هجين</span>
+        </div>
+        <div class="dealer">📍 Cardoen Outlet</div>
+      </div>
+
+    </div>
+
+    <div class="sources">
+      المصادر: <a href="https://www.cardoen.be" target="_blank">Cardoen</a> • <a href="https://www.autoscout24.be" target="_blank">AutoScout24</a>
+    </div>
+  </div>
+
+  <!-- Section 3: Dealers -->
+  <div class="section">
+    <div class="section-title">
+      <span class="icon">📍</span>
+      3. المعارض القريبة منك
+    </div>
+    <p style="font-size:0.9em;color:#666;margin-bottom:18px;">هذه الأماكن التي أنصح ببدء البحث فيها — مرتبة حسب القرب والتقييم.</p>
+
+    <div class="dealers-list">
+
+      <div class="dealer-card">
+        <div class="dealer-icon">🏢</div>
+        <div class="dealer-info">
+          <h4>Auto-Center Harelbeke</h4>
+          <div class="address">Deerlijksesteenweg 153, Harelbeke</div>
+          <div class="rating">⭐ 4.7 (118 تقييم)</div>
+        </div>
+      </div>
+
+      <div class="dealer-card">
+        <div class="dealer-icon">🏢</div>
+        <div class="dealer-info">
+          <h4>Cardoen Kortrijk</h4>
+          <div class="address">Brugsesteenweg 356, Kuurne</div>
+          <div class="rating">⭐ 4.5 (497 تقييم)</div>
+        </div>
+      </div>
+
+      <div class="dealer-card">
+        <div class="dealer-icon">🏢</div>
+        <div class="dealer-info">
+          <h4>Garage Filip Huysentruyt</h4>
+          <div class="address">Zwevegemsestraat 163, Harelbeke</div>
+          <div class="rating">⭐ 4.6 (231 تقييم)</div>
+        </div>
+      </div>
+
+      <div class="dealer-card">
+        <div class="dealer-icon">🏢</div>
+        <div class="dealer-info">
+          <h4>ARVARO BV</h4>
+          <div class="address">Brugsesteenweg 489, Kuurne</div>
+          <div class="rating">⭐ 4.8 (501 تقييم)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <div class="form-section">
+    <div class="form-title">🎯 4. خلينا نحدد أفضل صفقة لك</div>
+    <div class="form-subtitle">أريد أن أضيّق البحث على السيارات التي تستحق الشراء فعلاً، وليس مجرد أسعار إعلانية. املأ الخيارات أدناه.</div>
+
+    <form id="searchForm" onsubmit="return handleSearch(event)">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="budget">💰 الميزانية</label>
+          <select id="budget" name="budget">
+            <option value="">اختر الميزانية</option>
+            <option value="under8">أقل من €8,000</option>
+            <option value="8-10">€8,000 – 10,000</option>
+            <option value="10-15">€10,000 – 15,000</option>
+            <option value="15-20">€15,000 – 20,000</option>
+            <option value="20-25">€20,000 – 25,000</option>
+            <option value="25-30">€25,000 – 30,000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="condition">🚘 حالة السيارة</label>
+          <select id="condition" name="condition">
+            <option value="">اختر الحالة</option>
+            <option value="zero">زيرو فقط</option>
+            <option value="almost-new">كسر زيرو حتى 10,000 كم</option>
+            <option value="used">مستعملة حتى 30,000 كم</option>
+            <option value="all">الكل، المهم أرخص سعر</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="transmission">⚙️ ناقل الحركة</label>
+          <select id="transmission" name="transmission">
+            <option value="">اختر ناقل الحركة</option>
+            <option value="automatic">أوتوماتيك</option>
+            <option value="manual">عادي</option>
+            <option value="both">الاثنين</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fuel">⛽ الوقود</label>
+          <select id="fuel" name="fuel">
+            <option value="">اختر الوقود</option>
+            <option value="petrol">بنزين</option>
+            <option value="hybrid">هايبرد</option>
+            <option value="all">الكل</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="type">🚗 نوع السيارة</label>
+          <select id="type" name="type">
+            <option value="">اختر النوع</option>
+            <option value="any">أي نوع</option>
+            <option value="compact">صغيرة اقتصادية</option>
+            <option value="suv">SUV مرتفعة</option>
+            <option value="family">متوسطة عائلية</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button type="submit" class="search-btn">
+        🔍 ابحث عن أرخص 15 سيارة بهذه المواصفات
+      </button>
+    </form>
+
+    <div class="notice">
+      <strong>⚠️ ملاحظة مهمة:</strong> سأركز على السيارات ذات <strong>الضمان</strong> و<strong>Car-Pass</strong> وتاريخ صيانة واضح — حتى لا تشتري سيارة رخيصة وتدفع فرق السعر في التصليح.
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;font-size:0.8em;color:#999;padding:20px 0;">
+    تم إعداد هذا التقرير بناءً على بيانات معارض ومنصات بلجيكية — الأسعار والتوافر قد يتغيران. يُنصح بالتحقق المباشر مع المعرض.
+  </div>
+
+</div>
+
+<script>
+  function handleSearch(event) {
+    event.preventDefault();
+
+    const budget = document.getElementById('budget').value;
+    const condition = document.getElementById('condition').value;
+    const transmission = document.getElementById('transmission').value;
+    const fuel = document.getElementById('fuel').value;
+    const type = document.getElementById('type').value;
+
+    // Validation
+    if (!budget && !condition && !transmission && !fuel && !type) {
+      alert('⚠️ من فضلك اختر على الأقل خياراً واحداً من الفلاتر أعلاه.');
+      return false;
+    }
+
+    // Build summary message
+    const budgetLabels = {
+      'under8': 'أقل من €8,000',
+      '8-10': '€8,000 – 10,000',
+      '10-15': '€10,000 – 15,000',
+      '15-20': '€15,000 – 20,000',
+      '20-25': '€20,000 – 25,000',
+      '25-30': '€25,000 – 30,000'
+    };
+    const conditionLabels = {
+      'zero': 'زيرو فقط',
+      'almost-new': 'كسر زيرو حتى 10,000 كم',
+      'used': 'مستعملة حتى 30,000 كم',
+      'all': 'الكل، المهم أرخص سعر'
+    };
+    const transmissionLabels = {
+      'automatic': 'أوتوماتيك',
+      'manual': 'عادي',
+      'both': 'الاثنين'
+    };
+    const fuelLabels = {
+      'petrol': 'بنزين',
+      'hybrid': 'هايبرد',
+      'all': 'الكل'
+    };
+    const typeLabels = {
+      'any': 'أي نوع',
+      'compact': 'صغيرة اقتصادية',
+      'suv': 'SUV مرتفعة',
+      'family': 'متوسطة عائلية'
+    };
+
+    let summary = '🔎 تم استلام طلبك:\n\n';
+    summary += '💰 الميزانية: ' + (budgetLabels[budget] || 'غير محدد') + '\n';
+    summary += '🚘 الحالة: ' + (conditionLabels[condition] || 'غير محدد') + '\n';
+    summary += '⚙️ ناقل الحركة: ' + (transmissionLabels[transmission] || 'غير محدد') + '\n';
+    summary += '⛽ الوقود: ' + (fuelLabels[fuel] || 'غير محدد') + '\n';
+    summary += '🚗 النوع: ' + (typeLabels[type] || 'غير محدد') + '\n\n';
+    summary += '⏳ سيتم البحث عن أرخص 15 سيارة بهذه المواصفات في معارض Harelbeke وKortrijk وKuurne وWaregem.';
+
+    alert(summary);
+
+    return false;
+  }
+</script>
+</body>
+</html>
