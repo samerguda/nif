@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NT2 Waystage - 6 units zo gezegd 1.2 Mondeling </title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-main: #3c4043;
+            --text-secondary: #5f6368;
+            --icon-bg: #fce8e6;
+            --icon-color: #a8582a;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        /* Header Style */
+        .header {
+            background-color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-main);
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* List Style */
+        .classwork-list {
+            padding: 10px 0;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #f1f3f4;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .list-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--icon-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px; /* RTL margin */
+            flex-shrink: 0;
+        }
+
+        .icon-container svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--icon-color);
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .main-text {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.4;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .dutch-text {
+            font-weight: 500;
+            text-align: left;
+            direction: ltr;
+            width: 60%;
+        }
+
+        .arabic-translation {
+            font-size: 14px;
+            color: #1a73e8;
+            text-align: right;
+            width: 40%;
+            font-weight: normal;
+            padding-right: 10px;
+        }
+
+        .sub-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #1967d2;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            fill: currentColor;
+        }
+
+        /* Custom Active Button Background for Classwork */
+        .nav-active-bg {
+            background-color: #e8f0fe;
+            padding: 4px 20px;
+            border-radius: 16px;
+            color: #1967d2;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div style="font-size: 24px; color: #5f6368;">☰</div>
+        <div class="header-title">NT2 Waystage</div>
+        <div class="header-icons">
+            <span>📹</span>
+            <span>📂</span>
+            <span>⋮</span>
+        </div>
+    </div>
+
+    <!-- Classwork List -->
+    <div class="classwork-list">
+
+        <!-- Item 1 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 1_Heb jij een grote familie?</span>
+                    <span class="arabic-translation">هل لديك عائلة كبيرة؟</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 2_Mag het wat meer zijn?</span>
+                    <span class="arabic-translation">هل يمكن أن يكون أكثر قليلاً؟</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">Deel 2_Mag het wat meer zijn_W...</span>
+                    <span class="arabic-translation">هل يمكن أن يكون أكثر قليلاً...</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 2_Mag het wat meer zijn?_...</span>
+                    <span class="arabic-translation">هل يمكن أن يكون أكثر قليلاً؟...</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 3_HeBt u een maat groter?</span>
+                    <span class="arabic-translation">هل لديك مقاس أكبر؟</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 4_Mijn favoriete transport...</span>
+                    <span class="arabic-translation">وسيلة النقل المفضلة لدي...</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 5_Wat moet ik met de lamp...</span>
+                    <span class="arabic-translation">ماذا أفعل بالمصباح...</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">DEEL 6_Kunnen we onze afspraa...</span>
+                    <span class="arabic-translation">هل يمكننا موعدنا...</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="list-item">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="content">
+                <div class="main-text">
+                    <span class="dutch-text">VERTALINGEN</span>
+                    <span class="arabic-translation">ترجمات</span>
+                </div>
+                <div class="sub-text">Posted Nov 3</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+            <span>Stream</span>
+        </div>
+        <div class="nav-item active">
+            <div class="nav-active-bg">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <span style="margin-top: 2px;">Classwork</span>
+        </div>
+        <div class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>People</span>
+        </div>
+    </div>
+
+</body>
+</html>
