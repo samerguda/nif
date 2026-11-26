@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الوصول والتسجيل - FedEx Zulte | Samer Guda Nasr Alsaadni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        latin: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        fedexPurple: '#4D148C',
+                        fedexOrange: '#FF6600',
+                        agoBlue: '#0072CE',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .font-latin {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth transitions */
+        .btn-hover {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-hover:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-between selection:bg-fedexOrange selection:text-white">
+
+    <!-- Top Brand Accent Bar -->
+    <div class="w-full h-2 bg-gradient-to-l from-fedexPurple via-agoBlue to-fedexOrange"></div>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-10 space-y-6">
+
+        <!-- Header Card -->
+        <header class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div class="bg-gradient-to-l from-fedexPurple to-[#380d68] text-white p-6 sm:p-8 relative">
+                <!-- Top Badges & Live Clock -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-latin font-semibold tracking-wide border border-white/20">
+                        <span class="w-2.5 h-2.5 rounded-full bg-fedexOrange animate-pulse"></span>
+                        <span>AGO Jobs & HR</span>
+                        <span class="opacity-60">•</span>
+                        <span>FedEx Zulte</span>
+                    </div>
+
+                    <!-- Live Belgium Clock -->
+                    <div class="inline-flex items-center gap-2 bg-black/25 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-latin border border-white/10" title="التوقيت المحلي في بلجيكا">
+                        <i class="fa-regular fa-clock text-fedexOrange"></i>
+                        <span id="belgium-clock" dir="ltr">Loading time...</span>
+                    </div>
+                </div>
+
+                <!-- Title & Subtitle -->
+                <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                    دليل الوصول والتسجيل - <span class="font-latin text-fedexOrange">FedEx Zulte</span>
+                </h1>
+                <p class="text-purple-100 text-sm sm:text-base opacity-90">
+                    معلومات الموقع، إحداثيات الوصول، وتعليمات ركن السيارات والاستقبال
+                </p>
+
+                <!-- Candidate Name Pill -->
+                <div class="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-fedexOrange/20 border border-fedexOrange/40 flex items-center justify-center text-fedexOrange">
+                            <i class="fa-solid fa-user-check text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-purple-200">اسم المرشح / الموظف (Candidate)</span>
+                            <span class="font-latin font-bold text-base sm:text-lg tracking-wide text-white" dir="ltr">
+                                Samer Guda Nasr Alsaadni
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-agoBlue/90 text-white px-3 py-1 rounded-lg font-latin font-medium shadow-sm">
+                        Industriezone Zaubeek
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Address & Quick Actions Section -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7">
+            <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-fedexPurple/10 dark:bg-fedexPurple/30 text-fedexPurple dark:text-purple-300 flex items-center justify-center">
+                    <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold">العنوان الرسمي للموقع</h2>
+            </div>
+
+            <!-- Address Display Box -->
+            <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div dir="ltr" class="font-latin text-left">
+                    <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold mb-1">
+                        Official Destination Address (Belgium)
+                    </div>
+                    <div id="target-address" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white select-all">
+                        Leenstraat 175, 9870 Zulte, Belgium
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                        Industriezone Zaubeek (Zulte / Kruishoutem)
+                    </div>
+                </div>
+
+                <div class="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-fedexOrange/10 text-fedexOrange shrink-0">
+                    <i class="fa-solid fa-building-shield text-xl"></i>
+                </div>
+            </div>
+
+            <!-- Action Buttons Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Open in Google Maps Button -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Leenstraat+175,+9870+Zulte,+Belgium" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="btn-hover flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-xl bg-fedexOrange hover:bg-[#e55b00] text-white font-bold shadow-md shadow-fedexOrange/25 text-base">
+                    <i class="fa-solid fa-map-location-dot text-lg"></i>
+                    <span>فتح في خرائط جوجل</span>
+                    <span class="font-latin text-xs opacity-90 font-normal">(Google Maps)</span>
+                </a>
+
+                <!-- Copy Address Button -->
+                <button id="copy-btn" 
+                        type="button"
+                        onclick="copyAddress()"
+                        class="btn-hover flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-xl bg-fedexPurple hover:bg-[#3d0f70] text-white font-bold shadow-md shadow-fedexPurple/20 text-base cursor-pointer">
+                    <i id="copy-icon" class="fa-regular fa-copy text-lg"></i>
+                    <span id="copy-text">نسخ العنوان</span>
+                    <span id="copy-subtext" class="font-latin text-xs opacity-90 font-normal">(Copy Address)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Embedded Interactive Map Section -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div class="p-5 sm:px-7 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-agoBlue/10 dark:bg-agoBlue/20 text-agoBlue flex items-center justify-center">
+                        <i class="fa-solid fa-earth-europe text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold">عرض الموقع على الخريطة</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">يمكنك تكبير الخريطة أو استكشاف الطرق المحيطة مباشرة</p>
+                    </div>
+                </div>
+                <span class="font-latin text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" dir="ltr">
+                    9870 Zulte
+                </span>
+            </div>
+
+            <div class="w-full h-72 sm:h-96 bg-slate-200 dark:bg-slate-800 relative">
+                <iframe 
+                    title="موقع FedEx Zulte على الخريطة"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=Leenstraat%20175,%209870%20Zulte,%20Belgium&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Driving Directions & Parking Instructions -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 space-y-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-fedexOrange/15 text-fedexOrange flex items-center justify-center">
+                    <i class="fa-solid fa-car-side text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold">تعليمات القيادة والوصول بالسيارة</h2>
+                    <p class="font-latin text-xs text-slate-500 dark:text-slate-400" dir="ltr">4.3. Wegbeschrijving FEDEX Zulte (Met de auto)</p>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Route List -->
+            <div class="relative border-r-2 border-fedexPurple/30 dark:border-purple-700/50 mr-3.5 pr-6 space-y-5">
+                
+                <!-- Step 1 -->
+                <div class="relative">
+                    <span class="absolute -right-[33px] top-0.5 w-6 h-6 rounded-full bg-fedexPurple text-white text-xs font-bold flex items-center justify-center shadow">1</span>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">
+                        الطريق السريع <span class="font-latin text-fedexPurple dark:text-purple-400 mx-1" dir="ltr">E17</span> ومخرج <span class="font-latin text-fedexOrange mx-1" dir="ltr">Afrit 6</span>
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        إذا كنت قادماً من <strong>Gent</strong> أو <strong>Kortrijk</strong>، اسلك الطريق السريع <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">E17</span> واخرج من مخرج رقم 6: <span class="font-latin font-semibold text-slate-900 dark:text-white" dir="ltr">Afrit 6 (Kruishoutem)</span>.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative">
+                    <span class="absolute -right-[33px] top-0.5 w-6 h-6 rounded-full bg-fedexPurple text-white text-xs font-bold flex items-center justify-center shadow">2</span>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">
+                        عند الدوار (<span class="font-latin" dir="ltr">Rotonde</span>)
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        خذ <strong>المخرج الأول (1ste afslag)</strong> باتجاه طريق <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">Olsensesteenweg / N459</span>.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative">
+                    <span class="absolute -right-[33px] top-0.5 w-6 h-6 rounded-full bg-fedexPurple text-white text-xs font-bold flex items-center justify-center shadow">3</span>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">
+                        انعطف يساراً مرتين (<span class="font-latin" dir="ltr">Sla linksaf</span>)
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        انعطف <strong>يساراً</strong> إلى شارع <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">Karreweg</span>، ثم انعطف <strong>يساراً</strong> مرة أخرى إلى شارع <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">Stokstraat</span>.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative">
+                    <span class="absolute -right-[33px] top-0.5 w-6 h-6 rounded-full bg-fedexOrange text-white text-xs font-bold flex items-center justify-center shadow">4</span>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">
+                        الوصول إلى المنطقة الصناعية (<span class="font-latin" dir="ltr">Sla rechtsaf</span>)
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        انعطف <strong>يميناً</strong> نحو <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">Industriezone</span>، ثم انعطف <strong>يميناً</strong> إلى شارع <span class="font-latin font-semibold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded" dir="ltr">Meirestraat</span> المؤدي إلى <span class="font-latin font-bold text-fedexOrange" dir="ltr">Leenstraat 175</span>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Alerts Grid: Parking & Public Transport -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <!-- Parking & Reception Highlight Box -->
+                <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 p-4 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-square-parking text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emerald-900 dark:text-emerald-300 text-sm sm:text-base mb-1">
+                            موقف السيارات والاستقبال (Parking)
+                        </h4>
+                        <p class="text-xs sm:text-sm text-emerald-800 dark:text-emerald-200/90 leading-relaxed">
+                            يوجد موقف سيارات مخصص <strong>على اليمين بجانب الاستقبال</strong> مباشرة.
+                        </p>
+                        <p class="font-latin text-xs text-emerald-700 dark:text-emerald-400 mt-1.5 font-medium" dir="ltr">
+                            "Er is parking rechts naast de receptie."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Public Transport Note -->
+                <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-4 flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-900 dark:text-amber-300 text-sm sm:text-base mb-1">
+                            تنبيه بخصوص المواصلات العامة
+                        </h4>
+                        <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">
+                            الوصول إلى موقع <strong>FedEx Zulte</strong> عبر المواصلات العامة صعب وغير متوفر بشكل جيد؛ يُنصح بالوصول بالسيارة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl w-full mx-auto px-4 pb-8 pt-2 text-center">
+        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span class="font-latin" dir="ltr">Onthaalbrochure "Welkom bij FEDEX en Ago" • Page 7</span>
+            <span>تم إعداد هذه الصفحة لتسهيل الوصول والتسجيل</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Hidden by default) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-bold border border-slate-700 dark:border-slate-200">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600 text-base"></i>
+            <span>تم نسخ العنوان بنجاح! (Gekopieerd!)</span>
+        </div>
+    </div>
+
+    <script>
+        // 1. Live Belgium Time (Europe/Brussels)
+        function updateBelgiumClock() {
+            const clockEl = document.getElementById('belgium-clock');
+            if (!clockEl) return;
+
+            try {
+                const now = new Date();
+                const options = {
+                    timeZone: 'Europe/Brussels',
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+                const formatter = new Intl.DateTimeFormat('en-GB', options);
+                clockEl.textContent = formatter.format(now) + ' (BE)';
+            } catch (e) {
+                clockEl.textContent = new Date().toLocaleTimeString();
+            }
+        }
+        updateBelgiumClock();
+        setInterval(updateBelgiumClock, 1000);
+
+        // 2. Copy Address Function with Fallback & Instant Feedback
+        let copyTimeout = null;
+        function copyAddress() {
+            const addressText = "Leenstraat 175, 9870 Zulte, Belgium";
+            
+            // Create temporary textarea to ensure reliable copy inside iframes & mobile browsers
+            const tempInput = document.createElement("textarea");
+            tempInput.value = addressText;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            let copied = false;
+            try {
+                copied = document.execCommand("copy");
+            } catch (err) {
+                copied = false;
+            }
+            document.body.removeChild(tempInput);
+
+            if (!copied && navigator.clipboard) {
+                navigator.clipboard.writeText(addressText).catch(() => {});
+            }
+
+            showCopyFeedback();
+        }
+
+        function showCopyFeedback() {
+            const btn = document.getElementById('copy-btn');
+            const icon = document.getElementById('copy-icon');
+            const text = document.getElementById('copy-text');
+            const subtext = document.getElementById('copy-subtext');
+            const toast = document.getElementById('toast');
+
+            // Update Button State
+            btn.classList.remove('bg-fedexPurple', 'hover:bg-[#3d0f70]');
+            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            icon.className = 'fa-solid fa-check text-lg';
+            text.textContent = 'تم النسخ!';
+            subtext.textContent = '(Gekopieerd!)';
+
+            // Show Toast
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            // Reset after 2.5 seconds
+            if (copyTimeout) clearTimeout(copyTimeout);
+            copyTimeout = setTimeout(() => {
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-fedexPurple', 'hover:bg-[#3d0f70]');
+                icon.className = 'fa-regular fa-copy text-lg';
+                text.textContent = 'نسخ العنوان';
+                subtext.textContent = '(Copy Address)';
+
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
