@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hotelF1 Lille Métropole</title>
+    <!-- تحميل خط Inter و Cairo لدعم العربية والإنجليزية بأناقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gmaps: {
+                            teal: '#0b7a83',
+                            tealDark: '#085e65',
+                            lightBlue: '#e0f2f4',
+                            text: '#1f1f1f',
+                            subtext: '#5e5e5e',
+                            border: '#e5e7eb',
+                            bg: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* إخفاء شريط التمرير مع الحفاظ على قابلية التمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background-color: #eef2f6;
+        }
+        .tab-indicator {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6 text-[#1f1f1f]">
+
+    <!-- الحاوية الرئيسية للبطاقة (محاكاة شاشة الهاتف المحمول بمرونة) -->
+    <div class="w-full max-w-md bg-white sm:rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative min-h-screen sm:min-h-0">
+        
+        <!-- شريط علوي محاكي للخريطة وزر تغيير اللغة -->
+        <div class="relative h-24 bg-gradient-to-b from-teal-800/20 via-emerald-700/10 to-transparent overflow-hidden">
+            <!-- خلفية خريطة تجريدية SVG -->
+            <svg class="w-full h-full object-cover opacity-40" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="100" fill="#d9ead3"/>
+                <path d="M-10 30 Q 100 60, 220 20 T 420 50" stroke="#ffffff" stroke-width="6"/>
+                <path d="M80 -10 L 140 110" stroke="#ffffff" stroke-width="5"/>
+                <path d="M260 -10 L 210 110" stroke="#fbbc04" stroke-width="4"/>
+                <circle cx="200" cy="45" r="14" fill="#ea4335" fill-opacity="0.2"/>
+                <circle cx="200" cy="45" r="6" fill="#ea4335"/>
+            </svg>
+            
+            <!-- زر تبديل اللغة (عربي / English) -->
+            <div class="absolute top-3 left-4 right-4 flex justify-between items-center z-10">
+                <button onclick="toggleLanguage()" class="bg-white/95 backdrop-blur-sm hover:bg-white text-gray-800 text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-gray-200 flex items-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-gmaps-teal"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                <span class="bg-white/90 backdrop-blur-sm text-[11px] font-medium text-gray-600 px-2.5 py-1 rounded-full shadow-sm">
+                    Mons-en-Barœul, France
+                </span>
+            </div>
+        </div>
+
+        <!-- الورقة السفلية القابلة للسحب (Bottom Sheet Style) -->
+        <div class="bg-white rounded-t-3xl -mt-6 relative z-20 pt-2.5 pb-8">
+            <!-- مقبض السحب العلوي -->
+            <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-3"></div>
+
+            <!-- قسم العنوان والأزرار العلوية (حفظ، مشاركة، إغلاق) -->
+            <div class="px-5 flex justify-between items-start gap-2">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">hotelF1 Lille Métropole</h1>
+                    <!-- التقييم وعدد المراجعات -->
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-sm text-gray-600">
+                        <span class="font-semibold text-gray-900">3.4</span>
+                        <div class="flex items-center text-amber-400" aria-label="3.4 out of 5 stars">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 fill-current opacity-60" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-4 h-4 text-gray-300 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span>(964)</span>
+                        <span>·</span>
+                        <span data-i18n="hotelType">فندق سياحي نجمة واحدة</span>
+                    </div>
+                    <!-- المسافة بالدراجة -->
+                    <div class="flex items-center gap-1.5 mt-1 text-xs text-gray-500">
+                        <i data-lucide="bike" class="w-4 h-4"></i>
+                        <span data-i18n="bikeTime">ساعة و53 دقيقة</span>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والمشاركة والإغلاق -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="save-btn" onclick="toggleSave()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition active:scale-90" title="Save">
+                        <i data-lucide="bookmark" id="save-icon" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="sharePlace()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition active:scale-90" title="Share">
+                        <i data-lucide="share" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="showToast(t('resetMsg'))" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition active:scale-90" title="Close">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة الإعلان الممول (Hotels.com) -->
+            <div class="mx-5 mt-4 p-3 rounded-2xl bg-slate-100/90 border border-slate-200/60 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- شعار Hotels.com -->
+                    <div class="w-10 h-10 rounded-full bg-[#d32f2f] flex items-center justify-center text-white font-extrabold text-xl shadow-sm shrink-0">
+                        H
+                    </div>
+                    <div>
+                        <div class="font-semibold text-sm text-gray-900">Hotels.com</div>
+                        <div class="flex items-center gap-1.5 text-xs text-gray-600 mt-0.5">
+                            <span class="font-bold text-gray-800" data-i18n="sponsored">إعلان ممول</span>
+                            <span>·</span>
+                            <span class="font-semibold text-gray-800" id="ad-price">€43</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="bookProvider('Hotels.com', 43)" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold text-xs px-4 py-2.5 rounded-full transition active:scale-95 shrink-0" data-i18n="bookNow">
+                    احجز الآن
+                </button>
+            </div>
+
+            <!-- شريط أزرار الإجراءات السريعة (الاتجاهات، ابدأ، التوفر، اتصال، موقع) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar px-5 mt-4 pb-1">
+                <a href="https://maps.app.goo.gl/v8go3nHV9QFfeHvQ7?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-gmaps-teal hover:bg-gmaps-tealDark text-white font-medium text-sm px-4 py-2.5 rounded-full shadow-sm transition active:scale-95 shrink-0">
+                    <i data-lucide="corner-up-right" class="w-4 h-4"></i>
+                    <span data-i18n="directions">الاتجاهات</span>
+                </a>
+                <a href="https://maps.app.goo.gl/v8go3nHV9QFfeHvQ7?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-sm px-4 py-2.5 rounded-full transition active:scale-95 shrink-0">
+                    <i data-lucide="navigation" class="w-4 h-4 fill-current"></i>
+                    <span data-i18n="start">ابدأ</span>
+                </a>
+                <button onclick="switchTab('prices')" class="flex items-center gap-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-sm px-4 py-2.5 rounded-full transition active:scale-95 shrink-0">
+                    <i data-lucide="bed-double" class="w-4 h-4"></i>
+                    <span data-i18n="availability">التوفر</span>
+                </button>
+                <a href="tel:+33891705318" class="flex items-center gap-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-sm px-4 py-2.5 rounded-full transition active:scale-95 shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span data-i18n="call">اتصال</span>
+                </a>
+                <a href="https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=2262" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-sm px-4 py-2.5 rounded-full transition active:scale-95 shrink-0">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span data-i18n="website">الموقع</span>
+                </a>
+            </div>
+
+            <!-- معرض الصور المصغر (Photo Collage) -->
+            <div class="px-5 mt-4 grid grid-cols-12 gap-2 h-56">
+                <!-- الصورة الرئيسية اليسرى/اليمنى -->
+                <div onclick="switchTab('photos')" class="col-span-7 h-full rounded-2xl overflow-hidden relative cursor-pointer group bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/400x500/1e293b/ffffff?text=hotelF1+Exterior'" 
+                         alt="hotelF1 Lille Métropole Exterior" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-2.5 left-3 right-3 text-white text-xs font-semibold truncate">hotelF1 Lille Métropole</span>
+                </div>
+                <!-- العمود الثاني للصور -->
+                <div class="col-span-5 flex flex-col gap-2 h-full">
+                    <!-- صورة الغرفة مع شارة السعر €37 -->
+                    <div onclick="switchTab('prices')" class="h-1/2 rounded-2xl overflow-hidden relative cursor-pointer group bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=400&q=80" 
+                             onerror="this.src='https://placehold.co/300x250/334155/ffffff?text=Room+%E2%82%AC37'" 
+                             alt="hotelF1 Room" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <!-- شارة السعر العائمة -->
+                        <div class="absolute top-2 right-2 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-xl shadow-md text-right">
+                            <div class="text-sm font-bold text-gray-900 leading-none" id="badge-price">€37</div>
+                            <div class="text-[10px] font-medium text-gray-600 mt-0.5" id="badge-dates">29–30 Nov</div>
+                        </div>
+                    </div>
+                    <!-- صورة الحمام / المرافق -->
+                    <div onclick="switchTab('photos')" class="h-1/2 rounded-2xl overflow-hidden relative cursor-pointer group bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80" 
+                             onerror="this.src='https://placehold.co/300x250/475569/ffffff?text=Bathroom'" 
+                             alt="Bathroom Facilities" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <span class="text-white text-xs font-semibold bg-black/50 px-2 py-1 rounded-lg">+14</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التبويبات التفاعلي (Overview, Prices, Reviews, Photos) -->
+            <div class="mt-4 border-b border-gray-200 px-5 flex items-center justify-between overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn relative py-3 px-2 text-sm font-semibold text-gmaps-teal transition whitespace-nowrap">
+                    <span data-i18n="tabOverview">نظرة عامة</span>
+                    <span class="tab-line absolute bottom-0 left-0 right-0 h-0.5 bg-gmaps-teal rounded-t-full"></span>
+                </button>
+                <button onclick="switchTab('prices')" id="tab-prices" class="tab-btn relative py-3 px-2 text-sm font-medium text-gray-500 hover:text-gray-800 transition whitespace-nowrap">
+                    <span data-i18n="tabPrices">الأسعار</span>
+                    <span class="tab-line hidden absolute bottom-0 left-0 right-0 h-0.5 bg-gmaps-teal rounded-t-full"></span>
+                </button>
+                <button onclick="switchTab('reviews')" id="tab-reviews" class="tab-btn relative py-3 px-2 text-sm font-medium text-gray-500 hover:text-gray-800 transition whitespace-nowrap">
+                    <span data-i18n="tabReviews">المراجعات</span>
+                    <span class="tab-line hidden absolute bottom-0 left-0 right-0 h-0.5 bg-gmaps-teal rounded-t-full"></span>
+                </button>
+                <button onclick="switchTab('photos')" id="tab-photos" class="tab-btn relative py-3 px-2 text-sm font-medium text-gray-500 hover:text-gray-800 transition whitespace-nowrap">
+                    <span data-i18n="tabPhotos">الصور</span>
+                    <span class="tab-line hidden absolute bottom-0 left-0 right-0 h-0.5 bg-gmaps-teal rounded-t-full"></span>
+                </button>
+            </div>
+
+            <!-- محتوى التبويبات -->
+            <div class="px-5 pt-4">
+
+                <!-- 1. قسم نظرة عامة والأسعار المشترك (Check-in / Check-out / Guests) -->
+                <div id="booking-controls" class="mb-5">
+                    <div class="grid grid-cols-12 gap-2">
+                        <!-- تاريخ الوصول Check-in -->
+                        <div class="col-span-5 relative border border-gray-300 rounded-xl px-3 py-2 focus-within:border-gmaps-teal bg-white">
+                            <label class="block text-[10px] font-medium text-gray-500 -mt-3.5 bg-white px-1 w-fit" data-i18n="checkIn">تسجيل الوصول</label>
+                            <select id="checkin-select" onchange="updateDates()" class="w-full text-xs sm:text-sm font-medium text-gray-900 bg-transparent focus:outline-none cursor-pointer mt-0.5">
+                                <option value="29" selected>Sun, 29 Nov</option>
+                                <option value="30">Mon, 30 Nov</option>
+                                <option value="1">Tue, 1 Dec</option>
+                                <option value="2">Wed, 2 Dec</option>
+                            </select>
+                        </div>
+
+                        <!-- تاريخ المغادرة Check-out -->
+                        <div class="col-span-5 relative border border-gray-300 rounded-xl px-3 py-2 focus-within:border-gmaps-teal bg-white">
+                            <label class="block text-[10px] font-medium text-gray-500 -mt-3.5 bg-white px-1 w-fit" data-i18n="checkOut">تسجيل المغادرة</label>
+                            <select id="checkout-select" onchange="updateDates()" class="w-full text-xs sm:text-sm font-medium text-gray-900 bg-transparent focus:outline-none cursor-pointer mt-0.5">
+                                <option value="30" selected>Mon, 30 Nov</option>
+                                <option value="1">Tue, 1 Dec</option>
+                                <option value="2">Wed, 2 Dec</option>
+                                <option value="3">Thu, 3 Dec</option>
+                            </select>
+                        </div>
+
+                        <!-- عدد النزلاء Guests -->
+                        <div class="col-span-2 relative border border-gray-300 rounded-xl px-2 py-2 flex items-center justify-center bg-white">
+                            <button onclick="cycleGuests()" class="flex items-center gap-1 text-sm font-semibold text-gray-900 w-full justify-center" title="Change Guests">
+                                <i data-lucide="user" class="w-3.5 h-3.5 text-gray-600"></i>
+                                <span id="guest-count">2</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2 text-[11px] text-gray-500">
+                        <span id="nights-summary">ليلة واحدة · 2 نزلاء</span>
+                        <span class="text-gmaps-teal font-medium" data-i18n="freeCancellation">إلغاء مجاني متاح</span>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب نظرة عامة (Overview) -->
+                <div id="content-overview" class="tab-content space-y-5">
+                    <!-- خيارات الحجز المميزة -->
+                    <div>
+                        <div class="flex items-center gap-1.5 text-xs text-gray-600 mb-3">
+                            <span class="font-bold text-gray-800" data-i18n="sponsored">إعلان ممول</span>
+                            <span>·</span>
+                            <span class="font-medium" data-i18n="featuredOptions">خيارات الحجز المميزة</span>
+                        </div>
+
+                        <div class="divide-y divide-gray-100 border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+                            <!-- مزود 1: Hotels.com -->
+                            <div onclick="bookProvider('Hotels.com', 43)" class="p-3.5 bg-white hover:bg-gray-50 flex items-center justify-between cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-7 h-7 rounded-md bg-[#d32f2f] text-white font-bold text-sm flex items-center justify-center shrink-0">H</div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-gmaps-teal">Hotels.com</div>
+                                        <div class="text-xs text-gray-500 mt-0.5" data-i18n="wifiParking">واي فاي مجاني · موقف سيارات مجاني</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base font-bold text-gray-900 price-43">€43</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 rtl:rotate-180"></i>
+                                </div>
+                            </div>
+
+                            <!-- مزود 2: Booking.com -->
+                            <div onclick="bookProvider('Booking.com', 43)" class="p-3.5 bg-white hover:bg-gray-50 flex items-center justify-between cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-7 h-7 rounded-md bg-[#003580] text-white font-bold text-sm flex items-center justify-center shrink-0">B.</div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-gmaps-teal">Booking.com</div>
+                                        <div class="text-xs text-gray-500 mt-0.5" data-i18n="payAtProperty">الدفع في مكان الإقامة</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base font-bold text-gray-900 price-43">€43</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 rtl:rotate-180"></i>
+                                </div>
+                            </div>
+
+                            <!-- مزود 3: الموقع الرسمي Accor -->
+                            <div onclick="bookProvider('Accor Official (ALL)', 37)" class="p-3.5 bg-emerald-50/40 hover:bg-emerald-50 flex items-center justify-between cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-7 h-7 rounded-md bg-amber-500 text-white font-bold text-xs flex items-center justify-center shrink-0">F1</div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-semibold text-gray-900" data-i18n="officialSite">الموقع الرسمي - Accor</span>
+                                            <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded" data-i18n="bestDeal">أفضل سعر</span>
+                                        </div>
+                                        <div class="text-xs text-gray-500 mt-0.5" data-i18n="directBooking">حجز مباشر · تسجيل وصول 24 ساعة</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base font-bold text-emerald-700 price-37">€37</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 rtl:rotate-180"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات الاتصال والعنوان (Address, Phone, Website) -->
+                    <div class="pt-2 border-t border-gray-100 space-y-3.5">
+                        <h3 class="text-sm font-bold text-gray-900" data-i18n="locationInfo">معلومات الموقع والتواصل</h3>
+                        
+                        <!-- العنوان -->
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gmaps-teal shrink-0 mt-0.5"></i>
+                            <div class="flex-1 text-sm text-gray-700 leading-snug">
+                                Av. de la Sablière, 59370 Mons-en-Barœul, France
+                            </div>
+                            <button onclick="copyText('Av. de la Sablière, 59370 Mons-en-Barœul, France')" class="text-gray-400 hover:text-gmaps-teal p-1" title="Copy Address">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- الهاتف -->
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gmaps-teal shrink-0"></i>
+                            <a href="tel:+33891705318" dir="ltr" class="flex-1 text-sm text-gray-700 hover:text-gmaps-teal font-medium">
+                                +33 891 70 53 18
+                            </a>
+                            <button onclick="copyText('+33 891 70 53 18')" class="text-gray-400 hover:text-gmaps-teal p-1" title="Copy Phone">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- الموقع الإلكتروني -->
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="globe" class="w-5 h-5 text-gmaps-teal shrink-0"></i>
+                            <a href="https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=2262" target="_blank" rel="noopener noreferrer" class="flex-1 text-sm text-gmaps-teal hover:underline truncate">
+                                all.accor.com
+                            </a>
+                            <i data-lucide="external-link" class="w-4 h-4 text-gray-400"></i>
+                        </div>
+
+                        <!-- المرافق الأساسية -->
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-full">
+                                <i data-lucide="wifi" class="w-3.5 h-3.5 text-gmaps-teal"></i>
+                                <span data-i18n="freeWifi">واي فاي مجاني</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-full">
+                                <i data-lucide="car" class="w-3.5 h-3.5 text-gmaps-teal"></i>
+                                <span data-i18n="freeParking">موقف سيارات مجاني</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-full">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-gmaps-teal"></i>
+                                <span data-i18n="frontDesk24">استقبال 24 ساعة</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب الأسعار (Prices) -->
+                <div id="content-prices" class="tab-content hidden space-y-4">
+                    <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3.5 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-sky-800 font-semibold" data-i18n="lowestPriceFound">أقل سعر متاح لليلة الواحدة</div>
+                            <div class="text-xs text-sky-600 mt-0.5" data-i18n="taxesIncluded">شامل الضرائب والرسوم الأساسية</div>
+                        </div>
+                        <div class="text-2xl font-bold text-gmaps-teal price-37">€37</div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- بطاقة عرض Accor -->
+                        <div class="border border-emerald-200 bg-emerald-50/30 rounded-2xl p-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-md" data-i18n="officialSite">الموقع الرسمي</span>
+                                    <h4 class="font-bold text-gray-900 mt-1.5">Accor Live Limitless (ALL)</h4>
+                                    <p class="text-xs text-gray-600 mt-1" data-i18n="roomDesc1">غرفة مزدوجة Cabrio · حمام خاص</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-emerald-700 price-37">€37</div>
+                                    <div class="text-[11px] text-gray-500" data-i18n="perNight">لليلة</div>
+                                </div>
+                            </div>
+                            <a href="https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=2262" target="_blank" rel="noopener noreferrer" class="mt-3 w-full block text-center bg-gmaps-teal hover:bg-gmaps-tealDark text-white font-semibold text-sm py-2.5 rounded-xl transition">
+                                <span data-i18n="visitSite">الانتقال إلى الموقع</span>
+                            </a>
+                        </div>
+
+                        <!-- بطاقة عرض Hotels.com -->
+                        <div class="border border-gray-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Hotels.com</h4>
+                                    <p class="text-xs text-gray-600 mt-1" data-i18n="wifiParking">واي فاي مجاني · موقف سيارات مجاني</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-gray-900 price-43">€43</div>
+                                    <div class="text-[11px] text-gray-500" data-i18n="perNight">لليلة</div>
+                                </div>
+                            </div>
+                            <button onclick="bookProvider('Hotels.com', 43)" class="mt-3 w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold text-sm py-2.5 rounded-xl transition">
+                                <span data-i18n="selectDeal">اختر العرض</span>
+                            </button>
+                        </div>
+
+                        <!-- بطاقة عرض Booking.com -->
+                        <div class="border border-gray-200 rounded-2xl p-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Booking.com</h4>
+                                    <p class="text-xs text-gray-600 mt-1" data-i18n="payAtProperty">الدفع في مكان الإقامة · إلغاء مرن</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-gray-900 price-43">€43</div>
+                                    <div class="text-[11px] text-gray-500" data-i18n="perNight">لليلة</div>
+                                </div>
+                            </div>
+                            <button onclick="bookProvider('Booking.com', 43)" class="mt-3 w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold text-sm py-2.5 rounded-xl transition">
+                                <span data-i18n="selectDeal">اختر العرض</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب المراجعات (Reviews) -->
+                <div id="content-reviews" class="tab-content hidden space-y-4">
+                    <!-- ملخص التقييم -->
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                        <div class="text-center">
+                            <div class="text-4xl font-extrabold text-gray-900">3.4</div>
+                            <div class="text-amber-400 text-xs mt-1">★★★☆☆</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5">964 <span data-i18n="reviewsWord">مراجعة</span></div>
+                        </div>
+                        <div class="flex-1 space-y-1.5">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-3 text-gray-600">5</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="bg-amber-400 h-full w-[28%]"></div></div>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-3 text-gray-600">4</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="bg-amber-400 h-full w-[26%]"></div></div>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-3 text-gray-600">3</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="bg-amber-400 h-full w-[20%]"></div></div>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-3 text-gray-600">2</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="bg-amber-400 h-full w-[12%]"></div></div>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-3 text-gray-600">1</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden"><div class="bg-amber-400 h-full w-[14%]"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قائمة تعليقات النزلاء -->
+                    <div class="space-y-3">
+                        <div class="p-3.5 border border-gray-100 rounded-2xl bg-white shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-800 font-bold text-xs flex items-center justify-center">MK</div>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900">Marc K.</div>
+                                        <div class="text-[10px] text-gray-400">2 weeks ago</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-amber-500">★★★★☆</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-2 leading-relaxed" data-i18n="rev1">
+                                سعر ممتاز للإقامة القصيرة بالقرب من مدينة ليل، موقف السيارات مجاني وآمن، والغرف تم تجديدها بشكل جيد.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 border border-gray-100 rounded-2xl bg-white shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center justify-center">SA</div>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900">Sarah A.</div>
+                                        <div class="text-[10px] text-gray-400">1 month ago</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-semibold text-amber-500">★★★☆☆</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-2 leading-relaxed" data-i18n="rev2">
+                                موقع عملي جداً للمسافرين بالسيارة، طاقم العمل ودود والاستقبال متاح على مدار الساعة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى تبويب الصور (Photos) -->
+                <div id="content-photos" class="tab-content hidden">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x300/1e293b/ffffff?text=Exterior'" class="w-full h-36 object-cover rounded-2xl" alt="Exterior">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x300/334155/ffffff?text=Bedroom'" class="w-full h-36 object-cover rounded-2xl" alt="Bedroom">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x300/475569/ffffff?text=Shower'" class="w-full h-36 object-cover rounded-2xl" alt="Bathroom">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" onerror="this.src='https://placehold.co/300x300/64748b/ffffff?text=Twin+Room'" class="w-full h-36 object-cover rounded-2xl" alt="Twin Room">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لتأكيد الحجز (Modal) بدلاً من alert() -->
+    <div id="booking-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-gray-900" data-i18n="bookingPreview">معاينة الحجز</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="bg-gray-50 rounded-2xl p-4 space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500" data-i18n="hotelLabel">الفندق:</span>
+                    <span class="font-semibold text-gray-900">hotelF1 Lille Métropole</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500" data-i18n="providerLabel">المزود:</span>
+                    <span id="modal-provider" class="font-semibold text-gmaps-teal">Hotels.com</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500" data-i18n="datesLabel">التواريخ:</span>
+                    <span id="modal-dates" class="font-medium text-gray-900">Sun, 29 Nov - Mon, 30 Nov</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500" data-i18n="guestsLabel">النزلاء:</span>
+                    <span id="modal-guests" class="font-medium text-gray-900">2</span>
+                </div>
+                <div class="border-t border-gray-200 pt-2 mt-2 flex justify-between items-center">
+                    <span class="font-bold text-gray-900" data-i18n="totalPrice">الإجمالي التقديري:</span>
+                    <span id="modal-total" class="text-xl font-extrabold text-emerald-700">€43</span>
+                </div>
+            </div>
+            <div class="mt-5 flex gap-2">
+                <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-sm transition" data-i18n="cancel">إلغاء</button>
+                <a href="https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=2262" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-gmaps-teal hover:bg-gmaps-tealDark text-white font-semibold text-sm text-center transition" data-i18n="continueBooking">متابعة الحجز</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        تم النسخ بنجاح
+    </div>
+
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // حالة التطبيق
+        let currentLang = 'ar';
+        let isSaved = false;
+        let guests = 2;
+        let nights = 1;
+
+        // قاموس الترجمة (عربي / إنجليزي)
+        const translations = {
+            ar: {
+                langBtn: 'English',
+                hotelType: 'فندق سياحي نجمة واحدة',
+                bikeTime: 'ساعة و53 دقيقة',
+                sponsored: 'إعلان ممول',
+                bookNow: 'احجز الآن',
+                directions: 'الاتجاهات',
+                start: 'ابدأ',
+                availability: 'التوفر',
+                call: 'اتصال',
+                website: 'الموقع',
+                tabOverview: 'نظرة عامة',
+                tabPrices: 'الأسعار',
+                tabReviews: 'المراجعات',
+                tabPhotos: 'الصور',
+                checkIn: 'تسجيل الوصول',
+                checkOut: 'تسجيل المغادرة',
+                freeCancellation: 'إلغاء مجاني متاح',
+                featuredOptions: 'خيارات الحجز المميزة',
+                wifiParking: 'واي فاي مجاني · موقف سيارات مجاني',
+                payAtProperty: 'الدفع في مكان الإقامة',
+                officialSite: 'الموقع الرسمي - Accor',
+                bestDeal: 'أفضل سعر',
+                directBooking: 'حجز مباشر · تسجيل وصول 24 ساعة',
+                locationInfo: 'معلومات الموقع والتواصل',
+                freeWifi: 'واي فاي مجاني',
+                freeParking: 'موقف سيارات مجاني',
+                frontDesk24: 'استقبال 24 ساعة',
+                lowestPriceFound: 'أقل سعر متاح لليلة الواحدة',
+                taxesIncluded: 'شامل الضرائب والرسوم الأساسية',
+                roomDesc1: 'غرفة مزدوجة Cabrio · حمام خاص',
+                perNight: 'لليلة',
+                visitSite: 'الانتقال إلى الموقع',
+                selectDeal: 'اختر العرض',
+                reviewsWord: 'مراجعة',
+                rev1: 'سعر ممتاز للإقامة القصيرة بالقرب من مدينة ليل، موقف السيارات مجاني وآمن، والغرف تم تجديدها بشكل جيد.',
+                rev2: 'موقع عملي جداً للمسافرين بالسيارة، طاقم العمل ودود والاستقبال متاح على مدار الساعة.',
+                bookingPreview: 'معاينة الحجز',
+                hotelLabel: 'الفندق:',
+                providerLabel: 'المزود:',
+                datesLabel: 'التواريخ:',
+                guestsLabel: 'النزلاء:',
+                totalPrice: 'الإجمالي التقديري:',
+                cancel: 'إلغاء',
+                continueBooking: 'متابعة الحجز',
+                savedMsg: 'تم حفظ الفندق في قائمتك',
+                unsavedMsg: 'تمت الإزالة من المحفوظات',
+                copiedMsg: 'تم النسخ إلى الحافظة',
+                shareMsg: 'تم نسخ رابط الفندق للمشاركة',
+                resetMsg: 'أنت تستعرض بطاقة الفندق الكاملة'
+            },
+            en: {
+                langBtn: 'العربية',
+                hotelType: '1-star tourist hotel',
+                bikeTime: '1 hr 53 min',
+                sponsored: 'Sponsored',
+                bookNow: 'Book now',
+                directions: 'Directions',
+                start: 'Start',
+                availability: 'Availability',
+                call: 'Call',
+                website: 'Website',
+                tabOverview: 'Overview',
+                tabPrices: 'Prices',
+                tabReviews: 'Reviews',
+                tabPhotos: 'Photos',
+                checkIn: 'Check in',
+                checkOut: 'Check out',
+                freeCancellation: 'Free cancellation available',
+                featuredOptions: 'Featured options',
+                wifiParking: 'Free Wi-Fi · Free parking',
+                payAtProperty: 'Pay at the property',
+                officialSite: 'Official Site - Accor',
+                bestDeal: 'Best Deal',
+                directBooking: 'Direct booking · 24h reception',
+                locationInfo: 'Location & Contact Info',
+                freeWifi: 'Free Wi-Fi',
+                freeParking: 'Free parking',
+                frontDesk24: '24-hour front desk',
+                lowestPriceFound: 'Lowest nightly rate found',
+                taxesIncluded: 'Includes standard taxes & fees',
+                roomDesc1: 'Cabrio Double Room · Private bathroom',
+                perNight: 'per night',
+                visitSite: 'Visit site',
+                selectDeal: 'Select deal',
+                reviewsWord: 'reviews',
+                rev1: 'Great budget price for a short stay near Lille, free and secure parking, and nicely renovated rooms.',
+                rev2: 'Very practical location if traveling by car, friendly staff and 24/7 check-in.',
+                bookingPreview: 'Booking Preview',
+                hotelLabel: 'Hotel:',
+                providerLabel: 'Provider:',
+                datesLabel: 'Dates:',
+                guestsLabel: 'Guests:',
+                totalPrice: 'Estimated Total:',
+                cancel: 'Cancel',
+                continueBooking: 'Continue',
+                savedMsg: 'Saved to your places',
+                unsavedMsg: 'Removed from saved places',
+                copiedMsg: 'Copied to clipboard',
+                shareMsg: 'Place link copied to share',
+                resetMsg: 'Viewing full listing card'
+            }
+        };
+
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
+
+        // تبديل اللغة والاتجاه (RTL / LTR)
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.getElementById('main-html');
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            
+            document.getElementById('lang-btn-text').textContent = t('langBtn');
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+            updateSummaryText();
+        }
+
+        // التبديل بين التبويبات
+        function switchTab(tabName) {
+            // إخفاء جميع المحتويات
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // إظهار المحتوى المطلوب
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+            // تحديث تنسيق الأزرار
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-gmaps-teal', 'font-semibold');
+                btn.classList.add('text-gray-500', 'font-medium');
+                btn.querySelector('.tab-line').classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('text-gray-500', 'font-medium');
+            activeBtn.classList.add('text-gmaps-teal', 'font-semibold');
+            activeBtn.querySelector('.tab-line').classList.remove('hidden');
+
+            // إظهار محدد التواريخ فقط في نظرة عامة والأسعار
+            const controls = document.getElementById('booking-controls');
+            if (tabName === 'overview' || tabName === 'prices') {
+                controls.classList.remove('hidden');
+            } else {
+                controls.classList.add('hidden');
+            }
+        }
+
+        // تحديث التواريخ والأسعار تلقائياً
+        function updateDates() {
+            const checkinVal = parseInt(document.getElementById('checkin-select').value);
+            const checkoutSelect = document.getElementById('checkout-select');
+            let checkoutVal = parseInt(checkoutSelect.value);
+
+            // حساب عدد الليالي
+            const order = { 29: 1, 30: 2, 1: 3, 2: 4, 3: 5 };
+            let diff = order[checkoutVal] - order[checkinVal];
+            if (diff <= 0) {
+                diff = 1;
+                // ضبط تاريخ المغادرة ليكون اليوم التالي تلقائياً
+                const nextIndex = (document.getElementById('checkin-select').selectedIndex);
+                if (nextIndex < checkoutSelect.options.length) {
+                    checkoutSelect.selectedIndex = nextIndex;
+                }
+            }
+            nights = diff;
+
+            // تحديث شارة الصورة
+            const inText = document.getElementById('checkin-select').options[document.getElementById('checkin-select').selectedIndex].text.split(', ')[1];
+            const outText = checkoutSelect.options[checkoutSelect.selectedIndex].text.split(', ')[1];
+            document.getElementById('badge-dates').textContent = `${inText.split(' ')[0]}–${outText}`;
+
+            updatePrices();
+            updateSummaryText();
+        }
+
+        // تغيير عدد النزلاء (1 إلى 4)
+        function cycleGuests() {
+            guests = guests >= 4 ? 1 : guests + 1;
+            document.getElementById('guest-count').textContent = guests;
+            updatePrices();
+            updateSummaryText();
+        }
+
+        // تحديث الأسعار بناءً على عدد الليالي والنزلاء
+        function updatePrices() {
+            const extraGuestFee = guests > 2 ? (guests - 2) * 8 : 0;
+            const total43 = (43 + extraGuestFee) * nights;
+            const total37 = (37 + extraGuestFee) * nights;
+
+            document.getElementById('ad-price').textContent = `€${total43}`;
+            document.getElementById('badge-price').textContent = `€${total37}`;
+
+            document.querySelectorAll('.price-43').forEach(el => el.textContent = `€${total43}`);
+            document.querySelectorAll('.price-37').forEach(el => el.textContent = `€${total37}`);
+        }
+
+        function updateSummaryText() {
+            const summaryEl = document.getElementById('nights-summary');
+            if (currentLang === 'ar') {
+                const nText = nights === 1 ? 'ليلة واحدة' : `${nights} ليالٍ`;
+                const gText = guests === 1 ? 'نزيل واحد' : `${guests} نزلاء`;
+                summaryEl.textContent = `${nText} · ${gText}`;
+            } else {
+                const nText = nights === 1 ? '1 night' : `${nights} nights`;
+                const gText = guests === 1 ? '1 guest' : `${guests} guests`;
+                summaryEl.textContent = `${nText} · ${gText}`;
+            }
+        }
+
+        // زر الحفظ
+        function toggleSave() {
+            isSaved = !isSaved;
+            const btn = document.getElementById('save-btn');
+            const icon = document.getElementById('save-icon');
+            if (isSaved) {
+                btn.classList.add('bg-teal-100', 'text-gmaps-teal');
+                icon.classList.add('fill-current');
+                showToast(t('savedMsg'));
+            } else {
+                btn.classList.remove('bg-teal-100', 'text-gmaps-teal');
+                icon.classList.remove('fill-current');
+                showToast(t('unsavedMsg'));
+            }
+        }
+
+        // نسخ النصوص باستخدام execCommand لضمان العمل في جميع البيئات
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(t('copiedMsg'));
+        }
+
+        function sharePlace() {
+            copyText('https://maps.app.goo.gl/v8go3nHV9QFfeHvQ7?g_st=ic');
+            showToast(t('shareMsg'));
+        }
+
+        // فتح نافذة معاينة الحجز
+        function bookProvider(providerName, basePrice) {
+            const extraGuestFee = guests > 2 ? (guests - 2) * 8 : 0;
+            const finalTotal = (basePrice + extraGuestFee) * nights;
+            const inText = document.getElementById('checkin-select').options[document.getElementById('checkin-select').selectedIndex].text;
+            const outText = document.getElementById('checkout-select').options[document.getElementById('checkout-select').selectedIndex].text;
+
+            document.getElementById('modal-provider').textContent = providerName;
+            document.getElementById('modal-dates').textContent = `${inText} - ${outText}`;
+            document.getElementById('modal-guests').textContent = guests;
+            document.getElementById('modal-total').textContent = `€${finalTotal}`;
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إظهار الإشعار العائم
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
