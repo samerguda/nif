@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشيك ليست ملف بلدية Harelbeke - اBewis Van Bestanasmiddelem الثاني</title>
+    <!-- استيراد خط Tajawal للعربية و Inter للمصطلحات الهولندية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        latin: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        belgium: {
+                            navy: '#1e293b',
+                            gold: '#d97706',
+                            crimson: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تنسيقات مخصصة للخطوط والأرقام والطباعة */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .latin-term {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: inline-block;
+        }
+        /* تأثير انتقال سلس لصناديق الاختيار */
+        .checkbox-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .checkbox-card:hover {
+            transform: translateY(-1px);
+        }
+        /* تنسيقات الطباعة / تصدير PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-12">
+
+    <!-- الشريط العلوي الرسمي -->
+    <header class="bg-slate-900 text-white border-b-4 border-amber-500 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs sm:text-sm font-medium mb-3">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span>ملف بلدية هاريلبيك • <span class="latin-term font-semibold">Stad Harelbeke</span></span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug">
+                        تشيك ليست الجزء الثاني من ملفك في بلدية Harelbeke
+                    </h1>
+                    <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <span class="latin-term font-semibold text-amber-300 bg-slate-800/80 px-2 py-0.5 rounded">Bewijs van bestaansmiddelen en samenwoning</span>
+                        <span class="block sm:inline sm:mr-2 mt-1 sm:mt-0 text-slate-200 font-medium">
+                            إثبات وسائل المعيشة والقدرة المالية والتعايش المشترك.
+                        </span>
+                    </p>
+                </div>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="flex items-center gap-2 no-print self-start sm:self-center">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>طباعة / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-6 sm:mt-8 space-y-8">
+
+        <!-- شريط متابعة المستندات (Sticky Progress Bar) -->
+        <section class="sticky top-3 z-30 bg-white/95 backdrop-blur-md rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 print-shadow-none">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800">متابعة المستندات</h2>
+                        <p class="text-xs text-slate-500" id="progressStatusText">ابدأ بتحديد المستندات الجاهزة لديك</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-left bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200">
+                        <span id="counterText" class="text-lg sm:text-xl font-extrabold text-slate-900 latin-term">0/18</span>
+                        <span id="percentageText" class="text-xs font-bold text-emerald-600 mr-1.5 latin-term">(0%)</span>
+                    </div>
+
+                    <button onclick="openResetModal()" class="no-print inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-xl transition cursor-pointer" title="إعادة ضبط القائمة">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>إعادة ضبط القائمة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التقدم المرئي -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+                <div id="progressBar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-600 rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+            </div>
+        </section>
+
+        <!-- القسم 1: إثبات الدخل والموارد المالية -->
+        <section class="space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+                <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center text-sm shadow-sm">1</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">إثبات الدخل والموارد المالية والتعايش</h2>
+            </div>
+
+            <!-- حاوية الفئات الأربع -->
+            <div id="checklistContainer" class="space-y-6">
+                <!-- سيتم توليد الأقسام والعناصر ديناميكياً لضمان دقة العد والحفظ -->
+            </div>
+        </section>
+
+        <!-- القسم 2: حساب الوضع المالي للأسرة -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 print-shadow-none print-break-inside-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">حساب الوضع المالي للأسرة</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">حسب الأرقام التي ذكرتها سابقاً (يمكنك تعديل الأرقام مباشرة لتجربة الحساب):</p>
+                    </div>
+                </div>
+                <button onclick="resetFinancials()" class="no-print self-start sm:self-center text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                    استعادة الأرقام الافتراضية
+                </button>
+            </div>
+
+            <!-- جدول البيانات المالية -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-800 text-white text-sm sm:text-base">
+                            <th class="py-3.5 px-4 font-bold">البند</th>
+                            <th class="py-3.5 px-4 font-bold text-left">المبلغ الشهري (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm sm:text-base">
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3.5 px-4 font-medium text-slate-800">راتب الشريكة الصافي</td>
+                            <td class="py-3.5 px-4 text-left">
+                                <div class="inline-flex items-center justify-end gap-1 latin-term font-bold text-slate-900">
+                                    <span>€</span>
+                                    <input type="number" step="0.01" id="finSalary" value="2156.82" oninput="recalculateFinance()" class="w-28 text-left bg-slate-50 border border-slate-300 focus:border-emerald-500 focus:bg-white rounded-lg px-2 py-1 font-bold text-slate-900 outline-none">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3.5 px-4 font-medium text-slate-800">نفقة الأطفال <span class="text-xs text-slate-500 latin-term">(Onderhoudsgeld)</span></td>
+                            <td class="py-3.5 px-4 text-left">
+                                <div class="inline-flex items-center justify-end gap-1 latin-term font-bold text-slate-900">
+                                    <span>€</span>
+                                    <input type="number" step="0.01" id="finAlimony" value="400" oninput="recalculateFinance()" class="w-28 text-left bg-slate-50 border border-slate-300 focus:border-emerald-500 focus:bg-white rounded-lg px-2 py-1 font-bold text-slate-900 outline-none">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3.5 px-4 font-medium text-slate-800">إعانات الأطفال <span class="text-xs text-slate-500 latin-term">(Groeipakket)</span></td>
+                            <td class="py-3.5 px-4 text-left">
+                                <div class="inline-flex items-center justify-end gap-1 latin-term font-bold text-slate-900">
+                                    <span>€</span>
+                                    <input type="number" step="0.01" id="finChildBenefit" value="1000" oninput="recalculateFinance()" class="w-28 text-left bg-slate-50 border border-slate-300 focus:border-emerald-500 focus:bg-white rounded-lg px-2 py-1 font-bold text-slate-900 outline-none">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="bg-emerald-50/80 font-extrabold text-emerald-950">
+                            <td class="py-3.5 px-4">الإجمالي (إجمالي المداخيل)</td>
+                            <td class="py-3.5 px-4 text-left latin-term text-base sm:text-lg text-emerald-700" id="finTotalIncome">€3,556.82</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="py-3.5 px-4 font-medium text-slate-800">الإيجار <span class="text-xs text-slate-500 latin-term">(Huur)</span></td>
+                            <td class="py-3.5 px-4 text-left">
+                                <div class="inline-flex items-center justify-end gap-1 latin-term font-bold text-rose-700">
+                                    <span>€</span>
+                                    <input type="number" step="0.01" id="finRent" value="850" oninput="recalculateFinance()" class="w-28 text-left bg-rose-50/50 border border-rose-200 focus:border-rose-500 focus:bg-white rounded-lg px-2 py-1 font-bold text-rose-800 outline-none">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-100 font-bold text-slate-800 border-t-2 border-slate-300">
+                            <td class="py-3.5 px-4">الصافي المتبقي بعد خصم الإيجار</td>
+                            <td class="py-3.5 px-4 text-left latin-term text-base text-slate-900" id="finNetRemaining">€2,706.82</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- تنبيه قانوني مهم -->
+            <div class="mt-5 rounded-xl bg-amber-50 border-r-4 border-amber-500 p-4 flex items-start gap-3">
+                <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <div class="text-sm sm:text-base text-amber-950 leading-relaxed">
+                    <strong class="font-extrabold text-amber-900">مهم:</strong>
+                    لا يعني ذلك أن كل هذه المبالغ تُحتسب تلقائياً ضمن الموارد المقبولة قانونياً. كما يجب التحقق من الشروط المطبقة على نوع ملف لمّ الشمل الخاص بك.
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم 3: تأكيدات وملاحظات إضافية -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 print-shadow-none print-break-inside-avoid">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold flex items-center justify-center text-sm shadow-sm">3</span>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">تأكيد النقاط والملاحظات الإضافية</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">أضف تأكيداتك حول النقاط الثلاث أو أي ملاحظات خاصة بملفك (تُحفظ تلقائياً)</p>
+                    </div>
+                </div>
+                <span id="notesSavedBadge" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full opacity-0 transition-opacity duration-300">
+                    تم الحفظ ✓
+                </span>
+            </div>
+
+            <!-- 3 خانات تأكيد سريعة -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">التأكيد الأول (1)</label>
+                    <input type="text" id="confirmPoint1" oninput="saveNotes()" placeholder="اكتب التأكيد الأول هنا..." class="w-full bg-white border border-slate-300 focus:border-slate-800 rounded-lg px-3 py-2 text-sm outline-none">
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">التأكيد الثاني (2)</label>
+                    <input type="text" id="confirmPoint2" oninput="saveNotes()" placeholder="اكتب التأكيد الثاني هنا..." class="w-full bg-white border border-slate-300 focus:border-slate-800 rounded-lg px-3 py-2 text-sm outline-none">
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">التأكيد الثالث (3)</label>
+                    <input type="text" id="confirmPoint3" oninput="saveNotes()" placeholder="اكتب التأكيد الثالث هنا..." class="w-full bg-white border border-slate-300 focus:border-slate-800 rounded-lg px-3 py-2 text-sm outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label for="extraNotes" class="block text-sm font-bold text-slate-700 mb-2">ملاحظات إضافية للملف أو الموعد في البلدية:</label>
+                <textarea id="extraNotes" rows="3" oninput="saveNotes()" placeholder="مثال: موعد البلدية القادم، مستندات تحتاج ترجمة محلفة، استفسارات للموظف..." class="w-full bg-slate-50 focus:bg-white border border-slate-300 focus:border-slate-800 rounded-xl p-3.5 text-sm sm:text-base outline-none transition"></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تأكيد إعادة ضبط القائمة (مخصصة بدلاً من confirm) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">إعادة ضبط القائمة؟</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                هل أنت متأكد من رغبتك في إلغاء تحديد جميع المستندات الـ 18 والبدء من جديد (0/18)؟
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                    إلغاء
+                </button>
+                <button onclick="confirmResetChecklist()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer">
+                    نعم، إعادة الضبط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات القائمة الكاملة (18 عنصراً مقسمة على 4 فئات)
+        const checklistData = [
+            {
+                id: 'cat1',
+                title: 'أولاً: دخل الشريكة البلجيكية',
+                badge: '5 مستندات',
+                items: [
+                    { id: 'item_1', text: 'آخر 3 كشوف راتب', term: 'Loonfiches' },
+                    { id: 'item_2', text: 'عقد العمل', term: 'Arbeidsovereenkomst' },
+                    { id: 'item_3', text: 'شهادة من صاحب العمل', term: 'Werkgeversattest' },
+                    { id: 'item_4', text: 'شهادة سنوية بالدخل', term: 'Fiscale fiche 281.10' },
+                    { id: 'item_5', text: 'كشف حساب بنكي يوضح دخول الراتب', term: '' }
+                ]
+            },
+            {
+                id: 'cat2',
+                title: 'ثانياً: المداخيل الإضافية',
+                badge: '3 مستندات',
+                items: [
+                    { id: 'item_6', text: 'إثبات نفقة الأطفال – حوالي €400 شهرياً', term: 'Onderhoudsgeld' },
+                    { id: 'item_7', text: 'إثبات إعانات الأطفال – حوالي €1,000 شهرياً', term: 'Groeipakket' },
+                    { id: 'item_8', text: 'شهادة من جهة صرف إعانات الأطفال', term: '' }
+                ]
+            },
+            {
+                id: 'cat3',
+                title: 'ثالثاً: إثبات السكن والمصاريف',
+                badge: '5 مستندات',
+                items: [
+                    { id: 'item_9', text: 'عقد إيجار المنزل', term: 'Huurcontract' },
+                    { id: 'item_10', text: 'إثبات دفع الإيجار – حوالي €850 شهرياً', term: '' },
+                    { id: 'item_11', text: 'فاتورة الكهرباء والغاز والمياه', term: '' },
+                    { id: 'item_12', text: 'إثبات تسجيل جميع أفراد الأسرة في العنوان', term: 'Attest van gezinssamenstelling' },
+                    { id: 'item_13', text: 'شهادة السكن الرئيسية', term: 'Attest van hoofdverblijfplaats' }
+                ]
+            },
+            {
+                id: 'cat4',
+                title: 'رابعاً: إثبات التعايش المشترك',
+                badge: '5 مستندات',
+                items: [
+                    { id: 'item_14', text: 'إثبات التعايش القانوني من البلدية، إذا صدر', term: 'wettelijke samenwoning' },
+                    { id: 'item_15', text: 'إثبات أنكما تقيمان في نفس العنوان', term: '' },
+                    { id: 'item_16', text: 'مستندات أو فواتير مشتركة إن وُجدت', term: '' },
+                    { id: 'item_17', text: 'كشف حساب أو مصاريف مشتركة إن وُجدت', term: '' },
+                    { id: 'item_18', text: 'إثبات المشاركة في مصاريف المنزل والمعيشة', term: '' }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY_CHECKS = 'harelbeke_checklist_v1';
+        const STORAGE_KEY_NOTES = 'harelbeke_notes_v1';
+        const STORAGE_KEY_FINANCE = 'harelbeke_finance_v1';
+
+        let checkedState = {};
+
+        // تحميل الحالة المحفوظة
+        function loadSavedState() {
+            try {
+                const savedChecks = localStorage.getItem(STORAGE_KEY_CHECKS);
+                if (savedChecks) checkedState = JSON.parse(savedChecks);
+
+                const savedNotes = localStorage.getItem(STORAGE_KEY_NOTES);
+                if (savedNotes) {
+                    const notesObj = JSON.parse(savedNotes);
+                    document.getElementById('confirmPoint1').value = notesObj.p1 || '';
+                    document.getElementById('confirmPoint2').value = notesObj.p2 || '';
+                    document.getElementById('confirmPoint3').value = notesObj.p3 || '';
+                    document.getElementById('extraNotes').value = notesObj.extra || '';
+                }
+
+                const savedFinance = localStorage.getItem(STORAGE_KEY_FINANCE);
+                if (savedFinance) {
+                    const finObj = JSON.parse(savedFinance);
+                    document.getElementById('finSalary').value = finObj.salary ?? 2156.82;
+                    document.getElementById('finAlimony').value = finObj.alimony ?? 400;
+                    document.getElementById('finChildBenefit').value = finObj.childBenefit ?? 1000;
+                    document.getElementById('finRent').value = finObj.rent ?? 850;
+                }
+            } catch (e) {
+                console.error('Error loading localStorage:', e);
+            }
+        }
+
+        // بناء واجهة القائمة التفاعلية
+        function renderChecklist() {
+            const container = document.getElementById('checklistContainer');
+            container.innerHTML = '';
+
+            checklistData.forEach(category => {
+                const catCompletedCount = category.items.filter(item => checkedState[item.id]).length;
+                const isCatDone = catCompletedCount === category.items.length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none print-break-inside-avoid';
+
+                let itemsHtml = '';
+                category.items.forEach(item => {
+                    const isChecked = !!checkedState[item.id];
+                    const termHtml = item.term
+                        ? `<span class="latin-term text-xs sm:text-sm font-semibold px-2 py-0.5 rounded-md mr-1.5 ${isChecked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">(${item.term})</span>`
+                        : '';
+
+                    itemsHtml += `
+                        <label for="${item.id}" class="checkbox-card flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border cursor-pointer select-none ${
+                            isChecked
+                            ? 'bg-emerald-50/70 border-emerald-300 text-emerald-950'
+                            : 'bg-white hover:bg-slate-50 border-slate-200/90 text-slate-800'
+                        }">
+                            <div class="relative flex items-center justify-center mt-0.5">
+                                <input type="checkbox" id="${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleItem('${item.id}')" class="peer sr-only">
+                                <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-colors ${
+                                    isChecked
+                                    ? 'bg-emerald-600 border-emerald-600 text-white'
+                                    : 'bg-white border-slate-300 peer-hover:border-slate-400'
+                                }">
+                                    ${isChecked ? `<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex-1 text-sm sm:text-base leading-relaxed">
+                                <span class="${isChecked ? 'line-through text-emerald-900/75 font-medium' : 'font-semibold'}">${item.text}</span>
+                                ${termHtml}
+                            </div>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="bg-slate-50/90 border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-800">${category.title}</h3>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full ${
+                            isCatDone
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                            : 'bg-slate-200/80 text-slate-700'
+                        }">
+                            ${catCompletedCount} / ${category.items.length}
+                        </span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-2.5">
+                        ${itemsHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            updateProgressUI();
+        }
+
+        // تبديل حالة العنصر
+        function toggleItem(itemId) {
+            checkedState[itemId] = !checkedState[itemId];
+            try {
+                localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedState));
+            } catch (e) {}
+            renderChecklist();
+        }
+
+        // تحديث شريط التقدم والعداد
+        function updateProgressUI() {
+            const totalItems = 18;
+            let completed = 0;
+            checklistData.forEach(cat => {
+                cat.items.forEach(item => {
+                    if (checkedState[item.id]) completed++;
+                });
+            });
+
+            const percentage = Math.round((completed / totalItems) * 100);
+            document.getElementById('counterText').textContent = `${completed}/${totalItems}`;
+            document.getElementById('percentageText').textContent = `(${percentage}%)`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+
+            const statusEl = document.getElementById('progressStatusText');
+            if (completed === 0) {
+                statusEl.textContent = 'ابدأ بتحديد المستندات الجاهزة لديك';
+            } else if (completed < totalItems) {
+                statusEl.textContent = `متبقي ${totalItems - completed} مستندات لإكمال القائمة`;
+            } else {
+                statusEl.textContent = 'ممتاز! جميع مستندات الجزء الثاني جاهزة';
+            }
+        }
+
+        // نافذة تأكيد إعادة الضبط
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetChecklist() {
+            checkedState = {};
+            try {
+                localStorage.removeItem(STORAGE_KEY_CHECKS);
+            } catch (e) {}
+            renderChecklist();
+            closeResetModal();
+        }
+
+        // تنسيق العملة الأوروبية
+        function formatEuro(amount) {
+            return '€' + amount.toLocaleString('en-US', {
+                minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // إعادة حساب الوضع المالي
+        function recalculateFinance() {
+            const salary = parseFloat(document.getElementById('finSalary').value) || 0;
+            const alimony = parseFloat(document.getElementById('finAlimony').value) || 0;
+            const childBenefit = parseFloat(document.getElementById('finChildBenefit').value) || 0;
+            const rent = parseFloat(document.getElementById('finRent').value) || 0;
+
+            const totalIncome = salary + alimony + childBenefit;
+            const netRemaining = totalIncome - rent;
+
+            document.getElementById('finTotalIncome').textContent = formatEuro(totalIncome);
+            document.getElementById('finNetRemaining').textContent = formatEuro(netRemaining);
+
+            try {
+                localStorage.setItem(STORAGE_KEY_FINANCE, JSON.stringify({
+                    salary, alimony, childBenefit, rent
+                }));
+            } catch (e) {}
+        }
+
+        function resetFinancials() {
+            document.getElementById('finSalary').value = 2156.82;
+            document.getElementById('finAlimony').value = 400;
+            document.getElementById('finChildBenefit').value = 1000;
+            document.getElementById('finRent').value = 850;
+            recalculateFinance();
+        }
+
+        // حفظ الملاحظات ونقاط التأكيد تلقائياً
+        let badgeTimeout;
+        function saveNotes() {
+            const notesObj = {
+                p1: document.getElementById('confirmPoint1').value,
+                p2: document.getElementById('confirmPoint2').value,
+                p3: document.getElementById('confirmPoint3').value,
+                extra: document.getElementById('extraNotes').value
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notesObj));
+                const badge = document.getElementById('notesSavedBadge');
+                badge.classList.remove('opacity-0');
+                clearTimeout(badgeTimeout);
+                badgeTimeout = setTimeout(() => {
+                    badge.classList.add('opacity-0');
+                }, 1500);
+            } catch (e) {}
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            renderChecklist();
+            recalculateFinance();
+        });
+    </script>
+</body>
+</html>
