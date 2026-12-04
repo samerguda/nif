@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قائمة مدرسين الهولندي  الفرنسي هولندي</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    color: #1c1e21;
+  }
+  .container { max-width: 700px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 24px; color: #1877f2; margin-bottom: 20px; }
+  .item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .text { flex: 1; font-size: 15px; line-height: 1.5; }
+  button {
+    background: #1877f2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  button:hover { background: #166fe5; }
+  button.copied { background: #42b72a; }
+  .copy-all {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>قائمة الفرنسي هولندي</h1>
+  <button class="copy-all" onclick="copyAll(this)">📋 نسخ القائمة كاملة</button>
+  <div id="list"></div>
+</div>
+
+<script>
+const items = [
+  "١- ارخصلك اشترك في cvo على حسابك ارخصلك صبح و ليل ( الشغل و الجامعة يلغي ال cvo )",
+  "٢- DEFO واتس اب في اي وقت ( تجهيز التطبيق فرنسي هولندي عربي )",
+  "٣- Tiemogo D",
+  "٤- Samuel N",
+  "٥- Theophile K",
+  "٦- Danielle Grace Y",
+  "٧- johan C",
+  "٨- Damarice A",
+  "٩- Narcisse k",
+  "١٠- David J",
+  "١١- Samson C",
+  "١٢- María Monica P.",
+  "١٤- Moussa Amadou D.",
+  "١٥- Stanislas N"
+];
+
+const list = document.getElementById('list');
+items.forEach((item) => {
+  const div = document.createElement('div');
+  div.className = 'item';
+  const span = document.createElement('span');
+  span.className = 'text';
+  span.textContent = item;
+  const btn = document.createElement('button');
+  btn.textContent = 'نسخ';
+  btn.onclick = () => copyText(item, btn);
+  div.appendChild(span);
+  div.appendChild(btn);
+  list.appendChild(div);
+});
+
+function copyText(text, btn) {
+  const done = () => {
+    const original = btn.textContent;
+    btn.textContent = '✓ تم النسخ';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1500);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else {
+    fallback(text, done);
+  }
+}
+
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) { alert('فشل النسخ'); }
+  document.body.removeChild(ta);
+}
+
+function copyAll(btn) {
+  const all = items.join('\n');
+  const done = () => {
+    const original = btn.textContent;
+    btn.textContent = '✓ تم نسخ القائمة كاملة';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(all).then(done).catch(() => fallback(all, done));
+  } else {
+    fallback(all, done);
+  }
+}
+</script>
+</body>
+</html>
