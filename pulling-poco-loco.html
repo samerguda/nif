@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paulig Poco Loco | تفاصيل التقديم</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f7f4ed;
+      color: #24231f;
+      font: 1rem/1.7 system-ui, sans-serif;
+    }
+
+    main { width: min(940px, calc(100% - 32px)); margin: 32px auto; }
+
+    header, section {
+      padding: clamp(20px, 4vw, 36px);
+      border-radius: 22px;
+    }
+
+    header { background: #25372e; color: #fffaf0; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.15; margin-block: 4px 12px; }
+    h2 { font-size: 1.32rem; margin-bottom: 8px; }
+    p + p { margin-top: 8px; }
+
+    .address { color: #e0e8db; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .button {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: #eee8d8;
+      color: #252b24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .primary { background: #f2c56f; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    section { background: #fffdf8; border: 1px solid #e6decc; }
+    .status { color: #354e41; font-weight: 750; }
+    .pay { color: #85431e; font-weight: 750; font-size: 1.18rem; }
+    a:focus-visible { outline: 3px solid #b76326; outline-offset: 3px; }
+    footer { margin: 16px 3px; font-size: .9rem; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <p>طلب عمل عبر Adecco</p>
+      <h1><bdi>Paulig Poco Loco</bdi></h1>
+      <p>مشغّل ماكينات إنتاج · <bdi>Machine Operator</bdi></p>
+      <p class="address">
+        <bdi>Rumbeeksegravier 157, 8800 Roeselare, Belgium</bdi>
+      </p>
+
+      <div class="actions">
+        <a class="button primary"
+           href="https://www.google.com/maps/place/Rumbeeksegravier%2B157,%2B8800%2BRoeselare/data=!4m2!3m1!1s0x47c33643fd8ee137:0x26b160994b65efec">
+          افتح موقع المصنع على الخريطة
+        </a>
+        <a class="button" href="https://www.pocoloco.be/hoofdkantoor/">
+          موقع Poco Loco الرسمي
+        </a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>أجر الساعة</h2>
+        <p class="pay">الأجر الإجمالي: غير منشور</p>
+        <p>
+          إعلان الوظيفة مفيهوش رقم لأجر البداية أو بدلات الورديات.
+          لسه غير مؤكد إذا كان الأجر الأساسي فوق <bdi>€17</bdi> للساعة.
+        </p>
+      </section>
+
+      <section>
+        <h2>حالة التسجيل</h2>
+        <p class="status">في انتظار موعد جلسة التعريف</p>
+        <p>
+          تم إرسال الملف الشخصي. جلسة التعريف أونلاين على Microsoft Teams يوم خميس.
+          طلبنا من Adecco أقرب موعد متاح، ولسه الحجز مستني تأكيدهم.
+        </p>
+      </section>
+
+      <section>
+        <h2>المهام والورديات</h2>
+        <p>
+          تشغيل وضبط ماكينات إنتاج الشيبس والتورتيلا والتاكو،
+          ومتابعة الجودة والتغليف.
+        </p>
+        <p>
+          ورديتان بالتناوب <bdi>05:00–13:00</bdi> و<bdi>13:00–21:00</bdi>،
+          أو وردية ليل ثابتة <bdi>21:00–05:00</bdi>، حسب الإعلان.
+        </p>
+        <p>
+          عقد مؤقت مع إمكانية التثبيت. مرجع الإعلان <bdi>309-1435-1</bdi>.
+        </p>
+      </section>
+
+      <section>
+        <h2>التواصل مع Adecco</h2>
+        <div class="actions">
+          <a class="button" href="mailto:paulig@adecco.be">
+            <bdi>paulig@adecco.be</bdi>
+          </a>
+          <a class="button" href="tel:+3251357266">
+            <bdi>+32 51 35 72 66</bdi>
+          </a>
+          <a class="button"
+             href="https://www.adecco.com/nl-be/vacatures/machine-operator-paulig-roeselare-2-ploegen-roeselare-west-vlaanderen/309-1435-1">
+            إعلان الوظيفة
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      حالة الطلب بتاريخ <time datetime="2026-12-11">11 ديسمبر 2026</time>
+    </footer>
+  </main>
+</body>
+</html>
