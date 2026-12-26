@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> فهرس التوجيه الاجتماعي MO</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  padding: 15px;
+  max-width: 800px;
+  margin: auto;
+}
+h1, h2 { text-align: center; }
+.word {
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+.blue { background: #dceafa; }
+.green { background: #d9f2df; }
+button {
+  background: #175ba6;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+.letter {
+  background: #175ba6;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 24px;
+  min-width: 30px;
+  text-align: center;
+}
+input { width: 22px; height: 22px; }
+progress { width: 100%; height: 22px; }
+</style>
+</head>
+<body>
+
+<h1>التوجيه الاجتماعي والاندماج</h1>
+<h2>MO - Maatschappelijke Oriëntatie</h2>
+
+<div class="word blue">
+  بسمتصخ
+  <br>
+  <button onclick="copy('بسمتصخ')">
+    نسخ الكلمة الأولى
+  </button>
+</div>
+
+<div class="word green">
+  نسسضع
+  <br>
+  <button onclick="copy('نسسضع')">
+    نسخ الكلمة الثانية
+  </button>
+</div>
+
+<h2>متابعة المذاكرة</h2>
+<p id="count"></p>
+<progress id="progress" max="11" value="0"></progress>
+
+<div id="lessons"></div>
+
+<script>
+const lessons = [
+  ["ب", "البلد والمدينة"],
+  ["س", "السكن"],
+  ["م", "المشاركة الاجتماعية"],
+  ["ت", "التعليم"],
+  ["ص", "الصحة"],
+  ["خ", "الخدمات العامة"],
+  ["ن", "النقل"],
+  ["س", "الاستهلاك"],
+  ["س", "الأسرة"],
+  ["ض", "الأوضاع القانونية"],
+  ["ع", "العمل"]
+];
+
+const container = document.getElementById("lessons");
+
+lessons.forEach(([letter, topic], i) => {
+  const row = document.createElement("label");
+  row.className = "lesson";
+  row.innerHTML = `
+    <input type="checkbox" id="lesson${i}">
+    <span class="letter">${letter}</span>
+    <strong>${i+1}. ${topic}</strong>
+  `;
+  container.appendChild(row);
+
+  const checkbox = row.querySelector("input");
+  checkbox.checked =
+    localStorage.getItem("mo"+i) === "true";
+
+  checkbox.onchange = () => {
+    localStorage.setItem("mo"+i, checkbox.checked);
+    update();
+  };
+});
+
+function update() {
+  const n = document.querySelectorAll(
+    "input:checked"
+  ).length;
+
+  document.getElementById("count").textContent =
+    "تمت مذاكرة " + n + " من 11 درس";
+
+  document.getElementById("progress").value = n;
+}
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("تم النسخ: " + text);
+  } catch {
+    prompt("انسخ الكلمة:", text);
+  }
+}
+
+update();
+</script>
+
+</body>
+</html>
