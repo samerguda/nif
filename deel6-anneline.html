@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حل تمارين Zo gezegd</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f3ef;
+      color: #202822;
+      font: 17px/1.65 system-ui, sans-serif;
+    }
+    main { max-width: 820px; margin: auto; padding: 24px 16px 48px; }
+    header { background: #153e34; color: white; padding: 24px; border-radius: 18px; }
+    h1, h2, h3, p { margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    nav a, button {
+      background: #e2eee6;
+      color: #153e34;
+      border: 1px solid #a9c5b6;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    section { margin-top: 28px; }
+    article {
+      margin: 10px 0;
+      padding: 14px;
+      background: white;
+      border: 1px solid #d6e0d8;
+      border-radius: 12px;
+    }
+    article p { margin-top: 8px; }
+    .card-header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .answer {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #eef5f0;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; }
+    footer { margin-top: 24px; }
+    @media print {
+      button, nav { display: none; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>حل تمارين <bdi>Zo gezegd</bdi></h1>
+      <p>الإجابات بالهولندي والشرح بالمصري</p>
+    </header>
+
+    <nav aria-label="التمارين">
+      <a href="#ex1">تمرين 1</a>
+      <a href="#ex4">تمرين 4</a>
+      <a href="#ex5">تمرين 5</a>
+      <a href="#ex6">تمرين 6</a>
+    </nav>
+
+    <div id="exercises"></div>
+
+    <section>
+      <h2>ترتيب الجملة مع <bdi>want</bdi> و<bdi>omdat</bdi></h2>
+      <article>
+        <p class="answer" lang="nl" dir="ltr">Ik kom later, want ik heb de tram gemist.
+Ik kom later, omdat ik de tram gemist heb.</p>
+        <p>الاتنين معناهم «لأن». مع <bdi>want</bdi> ترتيب الجملة عادي. مع <bdi>omdat</bdi> الأفعال بتروح لآخر الجملة الفرعية.</p>
+      </article>
+    </section>
+
+    <footer>صفحة 142 مش ضمن الصور المرسلة.</footer>
+  </main>
+
+  <script>
+    const exercises = [
+      {
+        number: 1,
+        title: "رسائل Asuka",
+        pages: "140–141",
+        cards: [
+          [
+            "a · Ana",
+            "Asuka heeft de tram gemist en komt wat later naar de les. Ze vraagt Ana om het aan Magali te zeggen.",
+            "فاتها الترام وهتتأخر عن الدرس. طلبت من آنا تبلغ المدرّسة ماغالي."
+          ],
+          [
+            "b · Magali",
+            "Asuka heeft haar kleine, rode paraplu in de klas vergeten. Ze vraagt Magali of ze die heeft gezien.",
+            "نسيت شمسيتها الحمرا الصغيرة في الفصل وبتسأل ماغالي لو شافتها."
+          ],
+          [
+            "c · Ria",
+            "Er ligt nog een appel in de koelkast. Ria mag die morgen opeten. Asuka komt morgen niet werken, omdat ze ziek is. Ze heeft hoofdpijn en keelpijn en is heel moe.",
+            "فيه تفاحة في التلاجة ممكن ريا تاكلها بكرة. أسوكا مش هتيجي الشغل بكرة عشان عندها صداع ووجع في الحلق وتعبانة جدًا."
+          ],
+          [
+            "d · VDAB",
+            "Asuka is ziek. Ze vraagt meneer Van den Abeele of ze de afspraak naar volgende week kunnen verzetten.",
+            "أسوكا عيانة وبتطلب من موظف الـVDAB يأجل الموعد للأسبوع الجاي."
+          ],
+          [
+            "e · Dalemans",
+            "Asuka kan morgen niet komen werken, omdat ze ziek is. Ze heeft een afspraak bij de dokter gemaakt.",
+            "مش هتيجي الشغل بكرة عشان عيانة، وحجزت موعد مع الدكتور."
+          ],
+          [
+            "f · Inge",
+            "Hina is ziek en gaat vandaag niet naar school. Asuka vraagt of Elise na school het huiswerk kan brengen.",
+            "هينا عيانة ومش هتروح المدرسة النهارده. أسوكا بتسأل لو إليز ممكن تجيب الواجب بعد المدرسة."
+          ],
+          [
+            "g · Schoolsecretariaat",
+            "Hina kan vandaag niet naar school komen, omdat ze ziek is.",
+            "أسوكا بلغت سكرتارية المدرسة إن هينا غايبة النهارده عشان عيانة."
+          ],
+          [
+            "h · Hua",
+            "Asuka vraagt in welk lokaal het examen volgende week is en hoe laat het begint.",
+            "بتسأل هوا عن قاعة امتحان الأسبوع الجاي والساعة كام هيبدأ."
+          ]
+        ]
+      },
+      {
+        number: 4,
+        title: "كتابة رسالة",
+        pages: "143",
+        cards: [
+          [
+            "رسالة لآنا",
+            `Hoi Ana,
+
+Ik kom vandaag wat later naar de les, want ik heb de tram gemist.
+In welk lokaal hebben we vandaag les?
+Kan je dit aan Magali zeggen?
+
+Bedankt!
+Samer`,
+            "هتأخر شوية عن الدرس عشان فاتني الترام. عندنا الدرس في أنهي قاعة؟ ممكن تبلغي ماغالي إني هتأخر؟"
+          ]
+        ]
+      },
+      {
+        number: 5,
+        title: "إيميل للمدرّسة",
+        pages: "143–144",
+        cards: [
+          ["a · لمين؟", "Ik schrijf naar mijn lerares Magali.", "بكتب للمدرّسة ماغالي."],
+          [
+            "b · ليه؟",
+            "Ik ben ziek en kan niet naar de les komen. Ik wil ook weten welke oefeningen ik moet maken.",
+            "أنا عيانة ومش هقدر أحضر الدرس. عايزة أعرف أعمل أنهي تمارين."
+          ],
+          ["c · نوع النص", "Ik schrijf een e-mail.", "هكتب إيميل."],
+          ["d · نوع اللغة", "Ik gebruik formele taal.", "هستخدم لغة رسمية."],
+          [
+            "e · الإيميل",
+            `Aan: magali_keerbergen@zogezegd.be
+Onderwerp: Afwezigheid vandaag
+
+Beste Magali,
+
+Ik kan vandaag niet naar de les komen, omdat ik hoofdpijn en keelpijn heb.
+Kunt u mij zeggen welke oefeningen ik thuis moet maken?
+
+Met vriendelijke groeten
+Asuka Ito`,
+            "أستاذة ماغالي، مش هقدر أحضر الدرس النهارده عشان عندي صداع ووجع في الحلق. ممكن تقولي أعمل أنهي تمارين في البيت؟"
+          ]
+        ]
+      },
+      {
+        number: 6,
+        title: "الرسائل الأربع",
+        pages: "145–146",
+        cards: [
+          [
+            "1 · رسالة لزميلة في الفصل",
+            `Hoi Ana,
+
+In welk lokaal hebben we vandaag les? Hoe laat begint de les?
+
+Bedankt!
+Samer`,
+            "الدرس النهارده في أنهي قاعة؟ وهيبدأ الساعة كام؟",
+            [
+              "Naar een cursist uit mijn klas.",
+              "Ik wil weten in welk lokaal we les hebben.",
+              "Een bericht.",
+              "Informeel."
+            ]
+          ],
+          [
+            "2 · إيميل لمدرّسة بنتك",
+            `Aan: De leerkracht van mijn dochter
+Onderwerp: Zwemles vandaag
+
+Beste juf,
+
+Mijn dochter kan vandaag niet meedoen met de zwemles, omdat ze ziek is.
+Moet ze tijdens de zwemles op school blijven?
+
+Met vriendelijke groeten
+Samer Alsaadni`,
+            "بنتي مش هتقدر تشارك في حصة السباحة النهارده عشان عيانة. هل لازم تفضل في المدرسة وقت الحصة؟ اخترت المرض كسبب في المثال.",
+            [
+              "Naar de leerkracht van mijn kind.",
+              "Ik wil zeggen dat mijn dochter niet kan meedoen met de zwemles.",
+              "Een e-mail.",
+              "Formeel."
+            ]
+          ],
+          [
+            "3 · رسالة لزميل في الشغل",
+            `Hoi Tom,
+
+Ik heb de bus gemist. Ik kom wat later op het werk.
+Kan je dit aan onze ploegbaas doorgeven?
+
+Bedankt!
+Samer`,
+            "فاتني الأتوبيس وهتأخر شوية عن الشغل. ممكن تبلغ رئيس الوردية؟",
+            [
+              "Naar een collega.",
+              "Ik wil zeggen dat ik later op het werk ben.",
+              "Een bericht.",
+              "Informeel."
+            ]
+          ],
+          [
+            "4 · رسالة لبائع الدولاب",
+            `Beste,
+
+Ik kan de kast vandaag niet ophalen, omdat ik rugpijn heb.
+Kunnen we de afspraak verzetten naar volgende week?
+
+Alvast bedankt!
+Samer`,
+            "مش هقدر أستلم الدولاب النهارده عشان ضهري بيوجعني. ممكن ننقل الموعد للأسبوع الجاي؟",
+            [
+              "Naar de verkoper van de kast.",
+              "Ik wil de afspraak verzetten, omdat ik rugpijn heb.",
+              "Een bericht.",
+              "Formeel."
+            ]
+          ]
+        ]
+      }
+    ];
+
+    function makeElement(tag, text = "") {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      return element;
+    }
+
+    const container = document.getElementById("exercises");
+
+    for (const exercise of exercises) {
+      const section = makeElement("section");
+      section.id = `ex${exercise.number}`;
+      section.append(
+        makeElement("h2", `تمرين ${exercise.number} — ${exercise.title}`),
+        makeElement("small", `ص ${exercise.pages}`)
+      );
+
+      for (const [title, dutch, arabic, plan] of exercise.cards) {
+        const card = makeElement("article");
+        const cardHeader = makeElement("div");
+        cardHeader.className = "card-header";
+
+        const button = makeElement("button", "نسخ الهولندي");
+        button.type = "button";
+        button.setAttribute("aria-live", "polite");
+
+        const answer = makeElement("p", dutch);
+        answer.className = "answer";
+        answer.lang = "nl";
+        answer.dir = "ltr";
+
+        let feedbackTimer;
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(dutch);
+            button.textContent = "اتنسخ";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(answer);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "النص متحدد للنسخ اليدوي";
+          }
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(() => {
+            button.textContent = "نسخ الهولندي";
+          }, 2500);
+        });
+
+        cardHeader.append(makeElement("h3", title), button);
+        card.append(cardHeader);
+
+        if (plan) {
+          const details = makeElement("details");
+          const list = makeElement("ol");
+          list.type = "a";
+          list.lang = "nl";
+          list.dir = "ltr";
+
+          for (const line of plan) {
+            list.append(makeElement("li", line));
+          }
+
+          details.append(makeElement("summary", "إجابات الأسئلة من a إلى d"), list);
+          card.append(details);
+        }
+
+        card.append(answer, makeElement("p", arabic));
+        section.append(card);
+      }
+
+      container.append(section);
+    }
+  </script>
+</body>
+</html>
