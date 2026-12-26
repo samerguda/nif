@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'atelier A2 index 8 units </title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  text-align: center;
+  padding: 15px;
+}
+.group {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+.letters {
+  direction: ltr;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.letter {
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 32px;
+  font-weight: bold;
+}
+.blue { background: #1565c0; }
+.red { background: #c62828; }
+
+button, .search {
+  display: inline-block;
+  background: #16805d;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 17px;
+  margin: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.unit {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-size: 18px;
+  direction: ltr;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🇫🇷 L'atelier A2</h1>
+<h2>8 unités — 4 + 4</h2>
+
+<button onclick="copyTitle()">
+📋 نسخ اسم الكتاب
+</button>
+
+<a class="search"
+href="https://www.google.com/search?q=L%27atelier+A2+Didier"
+target="_blank">
+🔍 البحث عن الكتاب
+</a>
+
+<div class="group">
+<h2>المجموعة الأولى</h2>
+
+<div class="letters">
+<span class="letter blue">I</span>
+<span class="letter blue">M</span>
+<span class="letter blue">B</span>
+<span class="letter blue">C</span>
+</div>
+
+<div class="unit">01 — G N D (I)</div>
+<div class="unit">02 — Vous avez une minute ?</div>
+<div class="unit">03 — Ça fait le buzz</div>
+<div class="unit">04 — On change tout</div>
+</div>
+
+<div class="group">
+<h2>المجموعة الثانية</h2>
+
+<div class="letters">
+<span class="letter red">M</span>
+<span class="letter red">B</span>
+<span class="letter red">P</span>
+<span class="letter red">B</span>
+</div>
+
+<div class="unit">05 — Ensemble, c'est mieux</div>
+<div class="unit">06 — C'est trop beau</div>
+<div class="unit">07 — Comme disait mon grand-père</div>
+<div class="unit">08 — Si vous voulez bien</div>
+</div>
+
+<h2>مفتاح الحفظ النهائي</h2>
+<h1 dir="ltr">IMBC — MBPB</h1>
+
+<script>
+async function copyTitle() {
+  const title = "L'atelier A2 Didier Français";
+  try {
+    await navigator.clipboard.writeText(title);
+    alert("تم نسخ اسم الكتاب");
+  } catch {
+    prompt("انسخ اسم الكتاب:", title);
+  }
+}
+</script>
+
+</body>
+</html>
